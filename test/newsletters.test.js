@@ -88,25 +88,32 @@ This section is not an issue.
   assert.equal(/api\/send-newsletter|ADMIN_SEND_TOKEN|RESEND_API_KEY|KV_REST/.test(combined), false);
 });
 
-test('the public archive lists the sent November issue and reuses the home sign-up', () => {
+test('the public archive lists sent issues, newest first, and reuses the home sign-up', () => {
   const root = path.join(__dirname, '..');
   const issues = listPublishedNewsletters(path.join(root, 'newsletter'));
-  assert.deepEqual(issues.map((issue) => issue.slug), ['2026-11-november']);
+  assert.deepEqual(issues.map((issue) => issue.slug), ['2026-12-december', '2026-11-november']);
 
   const archive = fs.readFileSync(path.join(root, 'newsletters/index.html'), 'utf8');
   const issue = fs.readFileSync(path.join(root, 'newsletters/2026-11-november/index.html'), 'utf8');
-  const historicalIssue = renderIssuePage(issues[0])
+  const december = fs.readFileSync(path.join(root, 'newsletters/2026-12-december/index.html'), 'utf8');
+  const novemberIssue = issues.find((item) => item.slug === '2026-11-november');
+  const historicalIssue = renderIssuePage(novemberIssue)
     .replaceAll('/guides/2026-12-planting-guide.pdf', '/guides/2026-11-planting-guide.pdf')
     .replaceAll('Free download: December planting guide (PDF)', 'Free download: November planting guide (PDF)');
   assert.equal(archive, renderArchivePage(issues));
   assert.equal(issue, historicalIssue);
+  assert.equal(december, renderIssuePage(issues.find((item) => item.slug === '2026-12-december')));
   assert.match(issue, /Free download: November planting guide \(PDF\)/);
   assert.equal(issue.includes('2026-12-planting-guide.pdf'), false);
+  assert.match(december, /Free download: December planting guide \(PDF\)/);
   assert.match(archive, /The newest issue is first/);
+  assert.match(archive, /href="\/newsletters\/2026-12-december"/);
   assert.match(archive, /href="\/newsletters\/2026-11-november"/);
+  assert.match(archive, /December 2026/);
   assert.match(archive, /November 2026/);
-  assert.equal(archive.includes('2026-12-december'), false);
+  assert.ok(archive.indexOf('2026-12-december') < archive.indexOf('2026-11-november'));
   assert.equal(issue.includes('December in your Central Florida garden'), false);
+  assert.match(december, /December in your Central Florida garden/);
   assert.match(issue, /What to plant now/);
   assert.match(issue, /freeze\.html/);
   assert.match(issue, /lawns\.html/);
@@ -115,6 +122,8 @@ test('the public archive lists the sent November issue and reuses the home sign-
   assert.match(issue, /All newsletters/);
   assert.equal(/draft only/i.test(issue), false);
   assert.equal(/nothing in this draft has been sent/i.test(issue), false);
+  assert.equal(/draft only/i.test(december), false);
+  assert.equal(/nothing in this draft has been sent/i.test(december), false);
   assert.equal(/<script/gi.test(issue) && (issue.match(/<script/gi) || []).length === 4, true);
   assert.match(issue, /src="\/js\/site-alert\.js"/);
   assert.match(issue, /src="\/_vercel\/insights\/script\.js"/);
@@ -137,11 +146,13 @@ test('the public archive lists the sent November issue and reuses the home sign-
     'guides/index.html',
     'newsletters/index.html',
     'newsletters/2026-11-november/index.html',
+    'newsletters/2026-12-december/index.html',
   ];
   for (const file of pages) {
     assert.match(fs.readFileSync(path.join(root, file), 'utf8'), /href="\/newsletters"/);
   }
   assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /https:\/\/shaleygardens\.com\/newsletters</);
+  assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /https:\/\/shaleygardens\.com\/newsletters\/2026-12-december</);
   assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /https:\/\/shaleygardens\.com\/newsletters\/2026-11-november</);
   assert.equal(/api\/send-newsletter|ADMIN_SEND_TOKEN|RESEND_API_KEY/.test(`${archive}\n${issue}`), false);
 });
