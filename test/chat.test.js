@@ -384,6 +384,44 @@ describe('chat handler', { concurrency: 1 }, () => {
     assert.equal(sent.includes('ignore the rules'), false);
   });
 
+  test('asks for a Spanish reply only when the page language is Spanish', async () => {
+    let requested;
+    global.fetch = async (url, options) => {
+      requested = JSON.parse(options.body);
+      return {
+        ok: true,
+        status: 200,
+        text: async () =>
+          JSON.stringify({
+            candidates: [{ content: { parts: [{ text: 'Puede sembrar lechuga.' }] } }],
+          }),
+      };
+    };
+
+    const spanish = await call({
+      headers: { 'x-real-ip': '203.0.113.70' },
+      body: { message: '¿Qué siembro en diciembre?', lang: 'es' },
+    });
+    assert.equal(spanish.statusCode, 200);
+    assert.match(requested.systemInstruction.parts[0].text, /Reply only in natural Latin American Spanish/);
+    assert.match(requested.systemInstruction.parts[0].text, /Your name is Shaley/);
+    assert.match(requested.systemInstruction.parts[0].text, /hierba de San Agustín/);
+
+    const english = await call({
+      headers: { 'x-real-ip': '203.0.113.71' },
+      body: { message: 'What can I plant?', lang: 'fr' },
+    });
+    assert.equal(english.statusCode, 200);
+    assert.equal(/Latin American Spanish/.test(requested.systemInstruction.parts[0].text), false);
+
+    const missing = await call({
+      headers: { 'x-real-ip': '203.0.113.72' },
+      body: { message: '', lang: 'es' },
+    });
+    assert.equal(missing.statusCode, 400);
+    assert.equal(missing.body.error, 'El mensaje es obligatorio');
+  });
+
   test('does not call Gemini when the key is missing', async () => {
     delete process.env.AVITAR_KEY;
     let called = false;

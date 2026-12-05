@@ -60,6 +60,13 @@
             margin: 2px 0 10px;
         }
 
+        .header-tools {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
         .eyebrow {
             margin: 0 0 2px;
             color: var(--moss);
@@ -67,6 +74,52 @@
             font-weight: 750;
             letter-spacing: 0.16em;
             text-transform: uppercase;
+        }
+
+        .header-tools .eyebrow {
+            margin: 0;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .lang-switch {
+            display: inline-flex;
+            align-items: center;
+            flex: none;
+            gap: 0;
+            font-size: 0.95rem;
+            font-weight: 750;
+            letter-spacing: 0.04em;
+        }
+
+        .lang-switch a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            min-height: 44px;
+            padding: 0 6px;
+            border-radius: 999px;
+            color: var(--leaf-deep);
+            text-decoration: none;
+        }
+
+        .lang-switch a[aria-current="true"] {
+            background: var(--leaf);
+            color: #fff;
+        }
+
+        .lang-sep {
+            color: var(--muted);
+            font-weight: 650;
+        }
+
+        .lang-note {
+            margin: 0 0 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: var(--sand);
+            color: var(--ink);
         }
 
         h1 {

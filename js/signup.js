@@ -10,23 +10,28 @@
     const button = form.querySelector('button');
     const email = emailInput ? emailInput.value.trim() : '';
     const website = trap ? trap.value : '';
+    const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+    const waiting = lang === 'es' ? 'Un momento.' : 'One moment.';
+    const later = lang === 'es'
+      ? 'Inténtelo de nuevo en un momento.'
+      : 'Please try again in a moment.';
     if (button) button.disabled = true;
-    note.textContent = 'One moment.';
+    note.textContent = waiting;
     try {
       const response = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, website }),
+        body: JSON.stringify({ email, website, lang }),
       });
       let data = {};
       try { data = await response.json(); } catch (error) { data = {}; }
       const message = typeof data.message === 'string' ? data.message : data.error;
       note.textContent = typeof message === 'string' && message.length < 240
         ? message
-        : 'Please try again in a moment.';
+        : later;
       if (response.ok && data.status === 'ok' && emailInput) emailInput.value = '';
     } catch (error) {
-      note.textContent = 'Please try again in a moment.';
+      note.textContent = later;
     } finally {
       if (button) button.disabled = false;
     }
