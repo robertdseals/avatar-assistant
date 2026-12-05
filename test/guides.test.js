@@ -47,8 +47,9 @@ test('local guides are linked, sourced, and in the requested length', () => {
   assert.match(fall, /Sweet peas are an ornamental, not a vegetable/);
   assert.equal(/and sweet peas/.test(fall), false);
 
-  assert.match(home, /linkedQuestions/);
-  assert.match(home, /ask=freeze|freeze:/);
+  const chat = fs.readFileSync('js/chat.js', 'utf8');
+  assert.match(chat, /linkedQuestions/);
+  assert.match(chat, /ask=freeze|freeze:/);
   assert.match(fs.readFileSync('calendar.html', 'utf8'), /freeze\.html/);
   assert.match(fs.readFileSync('privacy.html', 'utf8'), /fall-vegetables\.html/);
 });

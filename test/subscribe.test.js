@@ -152,6 +152,17 @@ describe('newsletter signup', { concurrency: 1 }, () => {
     assert.match(res.body.error, /try again/i);
   });
 
+  test('answers a Spanish signup in Spanish', async () => {
+    global.fetch = redisFetch(async () => ({ ok: true, text: async () => JSON.stringify({ result: 1 }) }));
+    const res = await call({ email: 'jardin@example.com', lang: 'es' });
+    assert.equal(res.statusCode, 200);
+    assert.match(res.body.message, /suscrito/i);
+    assert.ok(res.body.message.length < 240);
+    const bad = await call({ email: 'no-es-correo', lang: 'es' }, { 'x-real-ip': '203.0.113.41' });
+    assert.equal(bad.statusCode, 400);
+    assert.match(bad.body.error, /correo válida/);
+  });
+
   test('uses the same origin rule as the chat', async () => {
     const res = await call({ email: 'gardener@example.com' }, { origin: 'https://evil.example' });
     assert.equal(res.statusCode, 403);

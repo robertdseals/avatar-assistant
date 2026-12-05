@@ -8,6 +8,7 @@
     showThrough: '2026-11-15',
     storageKey: 'shaley-alert-frost-2026-11',
     text: 'Frost alert: Cold nights ahead for the Ocala area. NOAA forecasts lows near 42°F Friday night (Nov 13) and 41°F Saturday night (Nov 14). Light frost is possible in low spots, so cover tender plants like bananas and tropicals.',
+    textEs: 'Alerta de helada: Se acercan noches frías en la zona de Ocala. El pronóstico de NOAA da mínimas cerca de 42 °F el viernes por la noche (13 de noviembre) y 41 °F el sábado por la noche (14 de noviembre). Puede haber una helada ligera en las zonas bajas, así que cubra las plantas tiernas, como los bananos y las tropicales.',
   };
 
   function nyDateKey(date) {
@@ -54,7 +55,7 @@
   }
 
   function fillCopy(doc, paragraph, text) {
-    const match = /^(Frost alert:)([\s\S]*)$/.exec(text);
+    const match = /^(Frost alert:|Alerta de helada:)([\s\S]*)$/.exec(text);
     if (!match) {
       paragraph.textContent = text;
       return;
@@ -75,13 +76,14 @@
     banner.className = 'site-alert';
     banner.setAttribute('role', 'status');
 
+    const spanish = doc.documentElement && doc.documentElement.lang === 'es';
     const copy = doc.createElement('p');
-    fillCopy(doc, copy, SITE_ALERT.text);
+    fillCopy(doc, copy, spanish && SITE_ALERT.textEs ? SITE_ALERT.textEs : SITE_ALERT.text);
 
     const button = doc.createElement('button');
     button.type = 'button';
     button.className = 'site-alert-dismiss';
-    button.setAttribute('aria-label', 'Dismiss frost alert');
+    button.setAttribute('aria-label', spanish ? 'Cerrar la alerta de helada' : 'Dismiss frost alert');
     button.textContent = '\u00d7';
     button.addEventListener('click', () => {
       rememberDismissal(storage, SITE_ALERT.storageKey);

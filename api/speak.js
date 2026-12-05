@@ -82,7 +82,8 @@ function readSpeech(req) {
   if (text.length > MAX_INPUT_CHARS) return { kind: 'too-long' };
   const spoken = clipForSpeech(text);
   if (!spoken) return { kind: 'missing' };
-  return { kind: 'ok', spoken };
+  const lang = parsed.body.lang === 'es' ? 'es' : 'en';
+  return { kind: 'ok', spoken, lang };
 }
 
 async function handler(req, res) {
@@ -121,7 +122,11 @@ async function handler(req, res) {
           role: 'user',
           parts: [{
             text: parsed.spoken,
-            speech_metadata: { style: 'warm, calm, and friendly' },
+            speech_metadata: {
+              style: parsed.lang === 'es'
+                ? 'warm, calm, and friendly, speaking Latin American Spanish'
+                : 'warm, calm, and friendly',
+            },
           }],
         }],
         generationConfig: {

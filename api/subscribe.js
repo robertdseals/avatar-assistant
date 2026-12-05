@@ -22,6 +22,25 @@ const INVALID = 'Please enter a valid email address.';
 const BUSY = 'Please wait a little while before trying again.';
 const LATER = "We couldn't save that just now. Please try again in a moment.";
 
+const SPANISH = {
+  success: 'Ya está suscrito a los consejos mensuales y gratuitos para el centro de Florida. Revise su bandeja. Si no ve la nota de bienvenida en unos minutos, mire en spam y márquela como correo deseado.',
+  coming: 'El boletín llegará pronto. Vuelva a intentarlo un poco más tarde.',
+  invalid: 'Escriba una dirección de correo válida.',
+  busy: 'Espere un momento antes de intentarlo de nuevo.',
+  later: 'No pudimos guardar eso ahora. Inténtelo de nuevo en un momento.',
+};
+
+function copyFor(body) {
+  if (body && body.lang === 'es') return SPANISH;
+  return {
+    success: SUCCESS,
+    coming: COMING_SOON,
+    invalid: INVALID,
+    busy: BUSY,
+    later: LATER,
+  };
+}
+
 const limiter = createLimiter({
   name: 'subscribe',
   perIpPerMinute: 3,
@@ -66,32 +85,33 @@ module.exports = async function handler(req, res) {
   if (gate.done) return;
 
   const parsed = readJsonBody(req, MAX_BODY_CHARS);
+  const copy = copyFor(parsed.kind === 'ok' ? parsed.body : null);
   if (parsed.kind === 'too-long' || parsed.kind === 'missing') {
-    return sendError(res, 400, INVALID);
+    return sendError(res, 400, copy.invalid);
   }
 
   const limit = await limiter.check(clientIp(req));
   if (!limit.ok) {
     res.setHeader('Retry-After', String(limit.retryAfterSeconds));
-    return reply(res, 429, { error: BUSY });
+    return reply(res, 429, { error: copy.busy });
   }
 
   const redis = readRedisConfig();
   if (honeypotFilled(parsed.body)) {
-    if (!redis) return reply(res, 200, { status: 'soon', message: COMING_SOON });
-    return reply(res, 200, { status: 'ok', message: SUCCESS });
+    if (!redis) return reply(res, 200, { status: 'soon', message: copy.coming });
+    return reply(res, 200, { status: 'ok', message: copy.success });
   }
 
   const email = normalizeEmail(parsed.body.email);
-  if (!email) return reply(res, 400, { error: INVALID });
-  if (!redis) return reply(res, 200, { status: 'soon', message: COMING_SOON });
+  if (!email) return reply(res, 400, { error: copy.invalid });
+  if (!redis) return reply(res, 200, { status: 'soon', message: copy.coming });
 
   let added = 0;
   try {
     added = await addSubscriber(redis, email);
   } catch (error) {
     console.error('Newsletter store unavailable');
-    return reply(res, 503, { error: LATER });
+    return reply(res, 503, { error: copy.later });
   }
 
   if (added === 1) {
@@ -102,7 +122,7 @@ module.exports = async function handler(req, res) {
     }
   }
 
-  return reply(res, 200, { status: 'ok', message: SUCCESS });
+  return reply(res, 200, { status: 'ok', message: copy.success });
 };
 
 module.exports._resetForTests = () => limiter.reset();
