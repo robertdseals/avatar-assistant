@@ -2,14 +2,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {
-  SITE_ALERT,
-  nyDateKey,
-  shouldShowAlert,
-  mountSiteAlert,
-} = require('../js/site-alert');
-
-const APPROVED = 'Frost alert: Cold nights ahead for the Ocala area. NOAA forecasts lows near 42°F Friday night (Nov 13) and 41°F Saturday night (Nov 14). Light frost is possible in low spots, so cover tender plants like bananas and tropicals.';
+const { buildNotice } = require('../lib/weather-alert');
+const { renderSiteAlert, refreshSiteAlert } = require('../js/site-alert');
 
 function memoryStorage(seed) {
   const data = Object.assign({}, seed);
@@ -21,6 +15,10 @@ function memoryStorage(seed) {
       data[key] = String(value);
     },
   };
+}
+
+function classList(node) {
+  return String(node.className || '').split(/\s+/).filter(Boolean);
 }
 
 function element(tag) {
@@ -46,9 +44,10 @@ function element(tag) {
       this.parent = null;
     },
     querySelector(selector) {
+      const className = selector.startsWith('.') ? selector.slice(1) : '';
       const walk = (nodes) => {
         for (const child of nodes) {
-          if (selector === '.site-alert' && child.className === 'site-alert') return child;
+          if (className && classList(child).includes(className)) return child;
           const found = walk(child.children || []);
           if (found) return found;
         }
@@ -71,11 +70,12 @@ function element(tag) {
 }
 
 function textOf(node) {
+  if (!node) return '';
   if (!node.children || !node.children.length) return node.textContent || '';
   return node.children.map(textOf).join('');
 }
 
-function fakeDocument() {
+function fakeDocument(lang) {
   const page = element('div');
   page.className = 'page';
   const header = element('header');
@@ -84,6 +84,7 @@ function fakeDocument() {
   return {
     page,
     doc: {
+      documentElement: { lang },
       body: page,
       createElement: element,
       createTextNode(text) {
@@ -97,46 +98,101 @@ function fakeDocument() {
   };
 }
 
-test('the frost notice uses the approved wording and stays on through Sunday', () => {
-  assert.equal(SITE_ALERT.enabled, true);
-  assert.equal(SITE_ALERT.showThrough, '2026-11-15');
-  assert.equal(SITE_ALERT.text, APPROVED);
-  assert.equal(nyDateKey(new Date('2026-11-16T04:59:00Z')), '2026-11-15');
-  assert.equal(nyDateKey(new Date('2026-11-16T05:00:00Z')), '2026-11-16');
+function frostNotice() {
+  return buildNotice({
+    now: new Date('2026-12-11T12:25:00Z'),
+    features: [],
+    periods: [{
+      name: 'Tonight',
+      isDaytime: false,
+      temperature: 36,
+      temperatureUnit: 'F',
+      startTime: '2026-12-11T18:00:00-05:00',
+      endTime: '2026-12-12T06:00:00-05:00',
+      shortForecast: 'Clear',
+      detailedForecast: 'Clear. Low around 36. Patchy frost after midnight.',
+    }],
+  });
+}
 
-  const open = memoryStorage();
-  assert.equal(shouldShowAlert(SITE_ALERT, new Date('2026-11-09T16:00:00Z'), open), true);
-  assert.equal(shouldShowAlert(SITE_ALERT, new Date('2026-11-16T04:59:00Z'), open), true);
-  assert.equal(shouldShowAlert(SITE_ALERT, new Date('2026-11-16T05:00:00Z'), open), false);
-  assert.equal(shouldShowAlert(Object.assign({}, SITE_ALERT, { enabled: false }), new Date('2026-11-13T18:00:00Z'), open), false);
-  assert.equal(shouldShowAlert(SITE_ALERT, new Date('2026-11-13T18:00:00Z'), memoryStorage({ [SITE_ALERT.storageKey]: 'dismissed' })), false);
-  assert.equal(shouldShowAlert(SITE_ALERT, new Date('not-a-date'), open), false);
-});
-
-test('the notice mounts at the top of the page and dismisses without coming back', () => {
+test('the frost notice mounts at the top in English and dismisses without coming back', () => {
   const storage = memoryStorage();
-  const { doc, page } = fakeDocument();
-  const now = new Date('2026-11-13T18:00:00Z');
-  const banner = mountSiteAlert(doc, storage, now);
+  const { doc, page } = fakeDocument('en');
+  const notice = frostNotice();
+  const banner = renderSiteAlert(doc, storage, notice);
   assert.equal(page.children[0], banner);
   assert.equal(page.children[1].className, 'site-header');
-  assert.equal(textOf(banner.children[0]), APPROVED);
+  assert.equal(banner.attrs.role, 'status');
+  assert.equal(classList(banner).includes('site-alert-frost'), true);
+  assert.match(textOf(banner), /Frost alert:/);
+  assert.match(textOf(banner), /low around 36°F under clear skies/);
+  assert.match(textOf(banner), /Cover tender plants before sunset/);
+  assert.match(textOf(banner), /National Weather Service details/);
+  const link = banner.children[0].children[2].children[0];
+  assert.equal(link.attrs.href, notice.detailsUrl);
+  assert.equal(link.attrs.target, '_blank');
+  assert.equal(link.attrs.rel, 'noopener noreferrer');
   assert.equal(banner.children[1].attrs['aria-label'], 'Dismiss frost alert');
   assert.equal(banner.children[1].type, 'button');
 
   banner.children[1].listeners.click();
   assert.equal(page.querySelector('.site-alert'), null);
-  assert.equal(storage.getItem(SITE_ALERT.storageKey), 'dismissed');
-  assert.equal(mountSiteAlert(doc, storage, now), null);
+  assert.equal(storage.getItem(`shaley-weather-alert:${notice.dismissKey}`), 'dismissed');
+  assert.equal(renderSiteAlert(doc, storage, notice), null);
+});
+
+test('Spanish pages use the Spanish notice', () => {
+  const { doc } = fakeDocument('es');
+  const banner = renderSiteAlert(doc, memoryStorage(), frostNotice());
+  const text = textOf(banner);
+  assert.match(text, /Alerta de helada:/);
+  assert.match(text, /helada dispersa/);
+  assert.match(text, /Cubra las plantas tiernas/);
+  assert.doesNotMatch(text, /Cover tender plants/);
+  assert.equal(banner.children[1].attrs['aria-label'], 'Cerrar la alerta de helada');
+});
+
+test('a severe notice is marked urgent and omits the plant tip', () => {
+  const notice = buildNotice({
+    now: new Date('2026-12-11T12:25:00Z'),
+    features: [{
+      id: 'https://api.weather.gov/alerts/tornado-1',
+      properties: {
+        event: 'Tornado Warning',
+        headline: 'Tornado Warning until 7:30 PM EST for Marion County.',
+        status: 'Actual',
+        messageType: 'Alert',
+        ends: '2026-12-12T00:30:00Z',
+      },
+    }],
+    periods: [],
+  });
+  const { doc } = fakeDocument('en');
+  const banner = renderSiteAlert(doc, memoryStorage(), notice);
+  assert.equal(banner.attrs.role, 'alert');
+  assert.equal(classList(banner).includes('site-alert-severe'), true);
+  assert.match(textOf(banner), /Severe weather:/);
+  assert.match(textOf(banner), /Tornado Warning until 7:30 PM EST/);
+  assert.doesNotMatch(textOf(banner), /Cover tender plants/);
+});
+
+test('a quiet notice and a bad link do not add a banner', () => {
+  const { doc, page } = fakeDocument('en');
+  assert.equal(renderSiteAlert(doc, memoryStorage(), { show: false }), null);
+  const notice = frostNotice();
+  notice.detailsUrl = 'javascript:alert(1)';
+  const banner = renderSiteAlert(doc, memoryStorage(), notice);
+  assert.equal(page.querySelector('.site-alert'), banner);
+  assert.equal(textOf(banner).includes('National Weather Service details'), false);
 });
 
 test('a second mount does not stack another banner', () => {
-  const { doc, page } = fakeDocument();
-  const now = new Date('2026-11-13T18:00:00Z');
+  const { doc, page } = fakeDocument('en');
   const storage = memoryStorage();
-  assert.ok(mountSiteAlert(doc, storage, now));
-  assert.equal(mountSiteAlert(doc, storage, now), null);
-  assert.equal(page.children.filter((child) => child.className === 'site-alert').length, 1);
+  const notice = frostNotice();
+  assert.ok(renderSiteAlert(doc, storage, notice));
+  assert.equal(renderSiteAlert(doc, storage, notice), null);
+  assert.equal(page.children.filter((child) => classList(child).includes('site-alert')).length, 1);
 });
 
 test('dismiss still closes the notice when storage is blocked', () => {
@@ -144,11 +200,30 @@ test('dismiss still closes the notice when storage is blocked', () => {
     getItem() { throw new Error('blocked'); },
     setItem() { throw new Error('blocked'); },
   };
-  const { doc, page } = fakeDocument();
-  const banner = mountSiteAlert(doc, storage, new Date('2026-11-13T18:00:00Z'));
+  const { doc, page } = fakeDocument('en');
+  const banner = renderSiteAlert(doc, storage, frostNotice());
   assert.ok(banner);
   banner.children[1].listeners.click();
   assert.equal(page.querySelector('.site-alert'), null);
+});
+
+test('a failed weather request leaves the page alone', async () => {
+  const { doc, page } = fakeDocument('en');
+  assert.equal(await refreshSiteAlert(doc, memoryStorage(), async () => {
+    throw new Error('offline');
+  }), null);
+  assert.equal(await refreshSiteAlert(doc, memoryStorage(), async () => ({ ok: false })), null);
+  assert.equal(await refreshSiteAlert(doc, memoryStorage(), async () => ({
+    ok: true,
+    json: async () => { throw new Error('bad json'); },
+  })), null);
+  assert.equal(page.querySelector('.site-alert'), null);
+
+  const banner = await refreshSiteAlert(doc, memoryStorage(), async () => ({
+    ok: true,
+    json: async () => frostNotice(),
+  }));
+  assert.equal(page.children[0], banner);
 });
 
 test('every public page loads the notice once, and the print guide does not', () => {
@@ -172,6 +247,12 @@ test('every public page loads the notice once, and the print guide does not', ()
   }
   const guide = fs.readFileSync(path.join(root, 'newsletter/guides/2026-11-planting-guide.html'), 'utf8');
   assert.equal(guide.includes('site-alert'), false);
-  assert.match(fs.readFileSync(path.join(root, 'css/garden.css'), 'utf8'), /\.site-alert \{/);
-  assert.match(fs.readFileSync(path.join(root, 'css/garden.css'), 'utf8'), /\.site-alert-dismiss \{/);
+  const css = fs.readFileSync(path.join(root, 'css/garden.css'), 'utf8');
+  assert.match(css, /\.site-alert \{/);
+  assert.match(css, /\.site-alert-dismiss \{/);
+  assert.match(css, /\.site-alert-frost \{/);
+  assert.match(css, /\.site-alert-severe \{/);
+  const source = fs.readFileSync(path.join(root, 'js/site-alert.js'), 'utf8');
+  assert.equal(source.includes('shaley-alert-frost-2026-11'), false);
+  assert.equal(source.includes('showThrough'), false);
 });

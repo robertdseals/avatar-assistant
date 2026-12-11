@@ -628,7 +628,7 @@
             display: flex;
             align-items: flex-start;
             gap: 8px;
-            width: min(100%, 48rem);
+            width: 100%;
             margin: 0 0 14px;
             padding: 14px 10px 14px 16px;
             background: rgba(255, 253, 248, 0.96);
@@ -640,10 +640,13 @@
             box-shadow: var(--shadow);
         }
 
-        .site-alert p {
+        .site-alert-copy {
             flex: 1;
             min-width: 0;
-            margin: 6px 0;
+        }
+
+        .site-alert p {
+            margin: 4px 0;
             font-size: 1.05rem;
             line-height: 1.5;
         }
@@ -652,6 +655,36 @@
             font-family: Fraunces, Georgia, serif;
             font-weight: 650;
             color: var(--leaf-deep);
+        }
+
+        .site-alert a {
+            font-weight: 750;
+            text-underline-offset: 0.15em;
+        }
+
+        .site-alert-frost {
+            background: rgba(232, 244, 250, 0.97);
+            border-color: rgba(36, 104, 148, 0.35);
+            border-left-color: #1f6f9a;
+        }
+
+        .site-alert-frost strong,
+        .site-alert-frost a,
+        .site-alert-frost .site-alert-dismiss {
+            color: #154e70;
+        }
+
+        .site-alert-severe {
+            background: rgba(255, 239, 236, 0.98);
+            border-color: rgba(164, 40, 32, 0.45);
+            border-left-width: 6px;
+            border-left-color: #a42820;
+        }
+
+        .site-alert-severe strong,
+        .site-alert-severe a,
+        .site-alert-severe .site-alert-dismiss {
+            color: #8d1c16;
         }
 
         .site-alert-dismiss {
@@ -668,10 +701,24 @@
             color: var(--leaf-deep);
             font-size: 1.6rem;
             line-height: 1;
+            cursor: pointer;
         }
 
         .site-alert-dismiss:hover {
             background: rgba(31, 74, 56, 0.08);
+        }
+
+        .site-alert-frost .site-alert-dismiss:hover {
+            background: rgba(21, 78, 112, 0.08);
+        }
+
+        .site-alert-severe .site-alert-dismiss:hover {
+            background: rgba(164, 40, 32, 0.08);
+        }
+
+        .site-alert-dismiss:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
         }
 
         @media (prefers-reduced-motion: reduce) {
