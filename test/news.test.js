@@ -1,0 +1,143 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {
+  parseNewsPosts,
+  safeNewsUrl,
+  renderLatestNewsHtml,
+  renderNewsFeedHtml,
+} = require('../js/news');
+
+const root = path.join(__dirname, '..');
+
+function walk(dir, files = []) {
+  for (const name of fs.readdirSync(dir)) {
+    if (name === 'newsletter' || name === 'node_modules' || name === 'test') continue;
+    const full = path.join(dir, name);
+    if (fs.statSync(full).isDirectory()) walk(full, files);
+    else if (name.endsWith('.html')) files.push(full);
+  }
+  return files;
+}
+
+test('news posts parse and include the required fields', () => {
+  const raw = fs.readFileSync(path.join(root, 'news/posts.json'), 'utf8');
+  const parsed = parseNewsPosts(JSON.parse(raw));
+  assert.deepEqual(parsed.errors, []);
+  assert.ok(parsed.posts.length >= 1);
+  const ids = new Set();
+  for (const post of parsed.posts) {
+    assert.equal(ids.has(post.id), false);
+    ids.add(post.id);
+    for (const field of ['id', 'date', 'category', 'title', 'summary', 'body']) {
+      assert.equal(typeof post[field], 'string');
+      assert.ok(post[field].trim(), field);
+    }
+    assert.match(post.date, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(typeof post.source.name, 'string');
+    assert.ok(post.source.name.trim());
+    assert.equal(safeNewsUrl(post.source.url), post.source.url);
+    assert.equal(typeof post.es.title, 'string');
+    assert.equal(typeof post.es.summary, 'string');
+    assert.equal(typeof post.es.body, 'string');
+    assert.ok(post.es.title.trim());
+    assert.ok(post.es.summary.trim());
+    assert.ok(post.es.body.trim());
+  }
+
+  const seed = parsed.posts.find((post) => post.id === '2026-12-17-frost-advisory');
+  assert.ok(seed);
+  assert.equal(seed.date, '2026-12-17');
+  assert.equal(seed.category, 'frost');
+  for (const phrase of [
+    'Temperatures as low as 34 will result in frost formation.',
+    'Frost Advisory issued December 16 at 1:21PM EST until December 17 at 9:00AM EST by NWS Jacksonville FL',
+    'Patchy frost before 8am, then a chance of rain showers between 11am and 2pm. Mostly cloudy, with a high near 61.',
+    'Low around 41',
+    'low around 39',
+    'FLZ240',
+    'FLC083',
+    '/freeze.html',
+  ]) {
+    assert.ok(seed.body.includes(phrase), phrase);
+  }
+  for (const phrase of ['34', '61', '41', '39', 'FLZ240', 'FLC083', '/es/freeze.html']) {
+    assert.ok(seed.es.body.includes(phrase), phrase);
+  }
+
+  const latest = renderLatestNewsHtml(parsed.posts, 'en', 3);
+  const feed = renderNewsFeedHtml(parsed.posts, 'es');
+  assert.match(latest, /Frost advisory for Ocala and Marion County until 9 a\.m\. Thursday/);
+  assert.match(latest, /href="\/news\.html#2026-12-17-frost-advisory"/);
+  assert.match(feed, /Aviso de helada para Ocala/);
+  assert.match(feed, /href="\/es\/freeze\.html"/);
+  assert.equal((latest.match(/<li>/g) || []).length <= 3, true);
+});
+
+test('news rendering keeps untrusted text and links out of the page', () => {
+  const hostile = {
+    id: '2026-12-18-note',
+    date: '2026-12-18',
+    category: 'weather',
+    title: '<script>alert(1)</script>',
+    summary: 'A <b>note</b>',
+    body: 'See [ok](/freeze.html) and [bad](javascript:alert(1)).',
+    source: { name: '<img>', url: 'https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401' },
+    es: {
+      title: 'Nota',
+      summary: 'Resumen',
+      body: 'Cuerpo',
+    },
+  };
+  const { posts, errors } = parseNewsPosts({ posts: [hostile] });
+  assert.deepEqual(errors, []);
+  const html = `${renderLatestNewsHtml(posts, 'en', 3)}\n${renderNewsFeedHtml(posts, 'en')}`;
+  assert.equal(html.includes('<script>'), false);
+  assert.equal(html.includes('<b>'), false);
+  assert.equal(html.includes('javascript:'), false);
+  assert.match(html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.match(html, /href="\/freeze\.html"/);
+  assert.equal(safeNewsUrl('javascript:alert(1)'), '');
+  assert.equal(safeNewsUrl('https://user:pass@example.com/'), '');
+  assert.equal(safeNewsUrl('//example.com'), '');
+});
+
+test('news pages, home teasers, navigation, and the sitemap stay in both languages', () => {
+  const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const spanishHome = fs.readFileSync(path.join(root, 'es/index.html'), 'utf8');
+  const news = fs.readFileSync(path.join(root, 'news.html'), 'utf8');
+  const spanishNews = fs.readFileSync(path.join(root, 'es/news.html'), 'utf8');
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+
+  assert.match(home, /id="latestNewsTitle">Latest Ocala Gardening News</);
+  assert.match(home, /data-news-slot="latest"/);
+  assert.match(home, /src="\/js\/news\.js"/);
+  assert.match(home, /href="\/news\.html">News</);
+  assert.match(spanishHome, /id="latestNewsTitle">Últimas noticias de jardinería en Ocala</);
+  assert.match(spanishHome, /data-news-slot="latest"/);
+  assert.match(spanishHome, /src="\/js\/news\.js"/);
+  assert.match(spanishHome, /href="\/es\/news\.html">Noticias</);
+
+  assert.match(news, /<html lang="en">/);
+  assert.match(news, /href="\/news\.html" hreflang="en" lang="en" aria-current="true"/);
+  assert.match(news, /href="\/es\/news\.html" hreflang="es"/);
+  assert.match(news, /href="\/news\.html" aria-current="page">News</);
+  assert.match(news, /id="news-feed"/);
+  assert.match(news, /Ocala Gardening News/);
+  assert.match(spanishNews, /<html lang="es">/);
+  assert.match(spanishNews, /href="\/es\/news\.html" hreflang="es" lang="es" aria-current="true"/);
+  assert.match(spanishNews, /href="\/news\.html" hreflang="en"/);
+  assert.match(spanishNews, /href="\/es\/news\.html" aria-current="page">Noticias</);
+  assert.match(spanishNews, /Noticias de jardinería en Ocala/);
+
+  assert.match(sitemap, /https:\/\/shaleygardens\.com\/news\.html</);
+  assert.match(sitemap, /https:\/\/shaleygardens\.com\/es\/news\.html</);
+
+  for (const file of walk(root)) {
+    const html = fs.readFileSync(file, 'utf8');
+    const rel = path.relative(root, file);
+    const spanish = rel === 'es' || rel.startsWith(`es${path.sep}`);
+    assert.match(html, spanish ? /href="\/es\/news\.html"/ : /href="\/news\.html"/, rel);
+  }
+});
