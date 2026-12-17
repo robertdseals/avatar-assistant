@@ -467,7 +467,7 @@
 
         .starters { margin-bottom: 12px; }
 
-        .starters p, .signup h2, .guide h2, .guide h3, .guide h4 {
+        .starters p, .signup h2, .guide h2, .guide h3, .guide h4, .news-latest h2, .news-card h3, .news-article h3 {
             font-family: Fraunces, Georgia, serif;
             color: var(--leaf-deep);
         }
@@ -519,7 +519,7 @@
             accent-color: var(--leaf);
         }
 
-        .signup, .guide, .site-footer {
+        .signup, .guide, .news-latest, .site-footer {
             margin-top: 12px;
             background: var(--paper);
             border: 1px solid var(--line);
@@ -527,11 +527,11 @@
             box-shadow: var(--shadow);
         }
 
-        .signup, .site-footer { padding: 16px; }
+        .signup, .news-latest, .site-footer { padding: 16px; }
 
         .guide { padding: 18px 16px 22px; }
 
-        .signup h2, .guide h2 { margin: 0 0 8px; font-size: 1.55rem; line-height: 1.2; }
+        .signup h2, .guide h2, .news-latest h2 { margin: 0 0 8px; font-size: 1.55rem; line-height: 1.2; }
         .guide h3 { margin: 14px 0 4px; font-size: 1.15rem; }
         .guide h4 { margin: 12px 0 4px; font-size: 1.05rem; }
         .newsletter-issue ul { margin: 0 0 10px; padding-left: 1.2em; }
@@ -540,7 +540,7 @@
         .newsletter-issue h4,
         .newsletter-issue p,
         .newsletter-issue li { max-width: 40rem; }
-        .signup p, .guide p, .guide li, .site-footer p {
+        .signup p, .guide p, .guide li, .news-latest p, .site-footer p {
             margin: 0 0 10px;
             font-size: 1.05rem;
             line-height: 1.5;
@@ -565,7 +565,64 @@
         .month { scroll-margin-top: 12px; padding-top: 8px; }
         .month + .month { border-top: 1px solid var(--line); margin-top: 8px; }
 
-        .guide a { color: var(--leaf); font-weight: 750; }
+        .guide a, .news-card a, .news-latest a { color: var(--leaf); font-weight: 750; }
+
+        .news-list {
+            list-style: none;
+            margin: 4px 0 0;
+            padding: 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        .news-card {
+            padding: 14px 16px 6px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: #fff;
+        }
+
+        .news-card h3, .news-article h3 {
+            margin: 2px 0 8px;
+            font-size: 1.2rem;
+            line-height: 1.25;
+        }
+
+        .news-card h3 a, .news-article h3 {
+            color: var(--leaf-deep);
+            text-decoration: none;
+        }
+
+        .news-card h3 a:hover, .news-source a:hover { text-decoration: underline; }
+
+        .news-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin: 0 0 4px;
+            color: var(--muted);
+            font-size: 0.92rem;
+            font-weight: 750;
+        }
+
+        .news-kicker {
+            color: var(--gold);
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .news-more { margin: 12px 0 0; }
+
+        .news-status { color: var(--muted); }
+
+        .news-article + .news-article {
+            margin-top: 8px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+        }
+
+        .news-source { color: var(--muted); font-size: 0.95rem; }
 
         .signup .download a {
             color: var(--leaf-deep);
