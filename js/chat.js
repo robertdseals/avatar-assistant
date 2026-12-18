@@ -52,11 +52,15 @@
     const LINKED = {
         en: {
             freeze: 'How do I protect plants from a freeze?',
+            'frost-dates': 'What are the frost dates for Ocala and Marion County?',
+            january: 'What can I plant in Ocala in January?',
             lawn: 'What grass grows best in sandy soil?',
             'fall-vegetables': 'What vegetables can I plant in fall and winter in Marion County?',
         },
         es: {
             freeze: '¿Cómo protejo las plantas de una helada?',
+            'frost-dates': '¿Cuáles son las fechas de helada en Ocala y el condado de Marion?',
+            january: '¿Qué puedo sembrar en Ocala en enero?',
             lawn: '¿Qué césped crece mejor en suelo arenoso?',
             'fall-vegetables': '¿Qué hortalizas puedo sembrar en otoño e invierno en el condado de Marion?',
         },

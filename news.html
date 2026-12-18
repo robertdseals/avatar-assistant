@@ -8,21 +8,27 @@
     <meta name="theme-color" content="#1f4a38">
     <meta property="og:title" content="Ocala Gardening News | Shaley Gardens">
     <meta property="og:description" content="Freeze warnings, frost, wind, and other Zone 9a gardening milestones for Ocala and Marion County.">
-    <meta property="og:image" content="https://shaleygardens.com/assets/shaley.jpg">
-    <meta property="og:url" content="https://shaleygardens.com/news.html">
+    <meta property="og:image" content="https://www.shaleygardens.com/assets/shaley.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ocala Gardening News | Shaley Gardens">
+    <meta name="twitter:description" content="Freeze warnings, frost, wind, and other Zone 9a gardening milestones for Ocala and Marion County.">
+    <meta name="twitter:image" content="https://www.shaleygardens.com/assets/shaley.jpg">
+    <meta property="og:url" content="https://www.shaleygardens.com/news.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="es_US">
     <link rel="icon" href="/assets/logo-mark-web.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/assets/logo-mark-web.png">
-    <link rel="canonical" href="https://shaleygardens.com/news.html">
-    <link rel="alternate" hreflang="en" href="https://shaleygardens.com/news.html">
-    <link rel="alternate" hreflang="es" href="https://shaleygardens.com/es/news.html">
-    <link rel="alternate" hreflang="x-default" href="https://shaleygardens.com/news.html">
+    <link rel="canonical" href="https://www.shaleygardens.com/news.html">
+    <link rel="alternate" hreflang="en" href="https://www.shaleygardens.com/news.html">
+    <link rel="alternate" hreflang="es" href="https://www.shaleygardens.com/es/news.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.shaleygardens.com/news.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,650;0,6..12,750&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/garden.css">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Ocala Gardening News","description":"Freeze warnings, frost, wind, and other Zone 9a gardening milestones for Ocala, Marion County, and The Villages.","image":"https://www.shaleygardens.com/assets/shaley.jpg","inLanguage":"en","mainEntityOfPage":"https://www.shaleygardens.com/news.html","author":{"@type":"Organization","name":"Shaley Gardens","url":"https://www.shaleygardens.com/"},"publisher":{"@type":"Organization","name":"Shaley Gardens","logo":{"@type":"ImageObject","url":"https://www.shaleygardens.com/assets/logo-web.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shaley Gardens","item":"https://www.shaleygardens.com/"},{"@type":"ListItem","position":2,"name":"Ocala Gardening News","item":"https://www.shaleygardens.com/news.html"}]}]}</script>
 </head>
 <body>
     <div class="page">
@@ -54,6 +60,21 @@
                 <a href="/privacy.html">Privacy</a>
             </nav>
         </header>
+        <section class="signup" aria-labelledby="signupTitle">
+            <h2 id="signupTitle">Monthly notes for Ocala and Zone 9a</h2>
+            <p>Local planting notes, freeze alerts, and seasonal checklists for Ocala, Marion County, and The Villages. About once a month, free, and every note has an unsubscribe link.</p>
+            <p class="download"><a href="/guides/2026-12-planting-guide.pdf">Free download: December planting guide (PDF)</a></p>
+            <form id="signupForm">
+                <label class="sr-only" for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Email address" required>
+                <div class="hp" aria-hidden="true">
+                    <label for="website">Leave this blank</label>
+                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <button class="send" type="submit">Sign up</button>
+            </form>
+            <p id="signupNote" role="status"></p>
+        </section>
         <article class="guide news-page">
             <h2>Ocala Gardening News</h2>
             <p>Notes for gardeners in Ocala, Marion County, and The Villages when a freeze warning, frost advisory, high wind, or other Zone 9a milestone is in the forecast. The newest note is first.</p>
@@ -73,6 +94,7 @@
         </footer>
     </div>
     <script src="/js/site-alert.js"></script>
+    <script src="/js/signup.js"></script>
     <script src="/js/news.js"></script>
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };

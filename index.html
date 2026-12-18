@@ -8,21 +8,27 @@
     <meta name="theme-color" content="#1f4a38">
     <meta property="og:title" content="Shaley Gardens | Garden help for Ocala and Central Florida">
     <meta property="og:description" content="Friendly garden help for Ocala, Marion County, and The Villages. Ask about planting, sandy soil, freezes, and hurricanes in zones 9a and 9b.">
-    <meta property="og:image" content="https://shaleygardens.com/assets/shaley.jpg">
-    <meta property="og:url" content="https://shaleygardens.com/">
+    <meta property="og:image" content="https://www.shaleygardens.com/assets/shaley.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Shaley Gardens | Garden help for Ocala and Central Florida">
+    <meta name="twitter:description" content="Friendly garden help for Ocala, Marion County, and The Villages. Ask about planting, sandy soil, freezes, and hurricanes in zones 9a and 9b.">
+    <meta name="twitter:image" content="https://www.shaleygardens.com/assets/shaley.jpg">
+    <meta property="og:url" content="https://www.shaleygardens.com/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="es_US">
     <link rel="icon" href="/assets/logo-mark-web.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/assets/logo-mark-web.png">
-    <link rel="canonical" href="https://shaleygardens.com/">
-    <link rel="alternate" hreflang="en" href="https://shaleygardens.com/">
-    <link rel="alternate" hreflang="es" href="https://shaleygardens.com/es/">
-    <link rel="alternate" hreflang="x-default" href="https://shaleygardens.com/">
+    <link rel="canonical" href="https://www.shaleygardens.com/">
+    <link rel="alternate" hreflang="en" href="https://www.shaleygardens.com/">
+    <link rel="alternate" hreflang="es" href="https://www.shaleygardens.com/es/">
+    <link rel="alternate" hreflang="x-default" href="https://www.shaleygardens.com/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,650;0,6..12,750&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/garden.css">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.shaleygardens.com/#organization","name":"Shaley Gardens","url":"https://www.shaleygardens.com/","email":"hello@shaleygardens.com","logo":{"@type":"ImageObject","url":"https://www.shaleygardens.com/assets/logo-web.png"},"areaServed":{"@type":"AdministrativeArea","name":"Marion County, Florida"},"sameAs":["https://x.com/ShaleyGardens","https://www.youtube.com/@ShaleyGardens"]},{"@type":"WebSite","@id":"https://www.shaleygardens.com/#website","name":"Shaley Gardens","url":"https://www.shaleygardens.com/","description":"Friendly garden help for Ocala, Marion County, and The Villages. Ask Shaley about planting, sandy soil, freezes, and hurricanes in zones 9a and 9b.","inLanguage":"en","publisher":{"@id":"https://www.shaleygardens.com/#organization"}}]}</script>
 </head>
 <body>
     <div class="page">
@@ -54,6 +60,21 @@
                 <a href="/privacy.html">Privacy</a>
             </nav>
         </header>
+        <section class="signup" aria-labelledby="signupTitle">
+            <h2 id="signupTitle">Monthly notes for Ocala and Zone 9a</h2>
+            <p>Local planting notes, freeze alerts, and seasonal checklists for Ocala, Marion County, and The Villages. About once a month, free, and every note has an unsubscribe link.</p>
+            <p class="download"><a href="/guides/2026-12-planting-guide.pdf">Free download: December planting guide (PDF)</a></p>
+            <form id="signupForm">
+                <label class="sr-only" for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Email address" required>
+                <div class="hp" aria-hidden="true">
+                    <label for="website">Leave this blank</label>
+                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <button class="send" type="submit">Sign up</button>
+            </form>
+            <p id="signupNote" role="status"></p>
+        </section>
         <main class="layout">
             <section class="host" aria-label="Shaley">
                 <div class="portrait-wrap" id="portraitWrap">
@@ -100,20 +121,23 @@
             </div>
             <p class="news-more"><a href="/news.html">All Ocala gardening news</a></p>
         </section>
-        <section class="signup" aria-labelledby="signupTitle">
-            <h2 id="signupTitle">Free monthly Central Florida garden tips</h2>
-            <p>Leave your email for a short monthly note about planting in Ocala and nearby. Each note has an unsubscribe link.</p>
-            <p class="download"><a href="/guides/2026-12-planting-guide.pdf">Free download: December planting guide (PDF)</a></p>
-            <form id="signupForm">
-                <label class="sr-only" for="email">Email address</label>
-                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Email address" required>
-                <div class="hp" aria-hidden="true">
-                    <label for="website">Leave this blank</label>
-                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-                </div>
-                <button class="send" type="submit">Sign up</button>
-            </form>
-            <p id="signupNote" role="status"></p>
+        <section class="guide home-guides" aria-labelledby="homeGuidesTitle">
+            <h2 id="homeGuidesTitle">Guides for Ocala and Zone 9a</h2>
+            <p>Frost dates, a January planting list, and the longer notes on freezes, lawns, and fall vegetables.</p>
+            <ul class="download-list">
+                <li>
+                    <a href="/ocala-frost-dates.html">
+                        Ocala and Marion County frost dates
+                        <small>Typical first and last freeze, and what to cover</small>
+                    </a>
+                </li>
+                <li>
+                    <a href="/ocala-january-planting-guide.html">
+                        What to plant in Ocala in January
+                        <small>Cool-season vegetables, herbs, flowers, and citrus</small>
+                    </a>
+                </li>
+            </ul>
         </section>
         <footer class="site-footer">
             <p>Chats stay in this browser for the visit. Emails are used only for the newsletter. Garden answers are general guidance, not professional advice.</p>

@@ -182,13 +182,16 @@ describe('newsletter mail', { concurrency: 1 }, () => {
     assert.equal(JSON.stringify(res.body).includes('re_test_key_do_not_leak'), false);
   });
 
-  test('unsubscribe removes the address and hides it on the page', async () => {
+  test('unsubscribe removes the address, the signup note, and hides both on the page', async () => {
     memory.sets.set('shaley:newsletter:emails', new Set(['gardener@example.com']));
     memory.hashes.set('shaley:newsletter:email-by-token', new Map([
       [UNSUB_TOKEN, 'gardener@example.com'],
     ]));
     memory.hashes.set('shaley:newsletter:token-by-email', new Map([
       ['gardener@example.com', UNSUB_TOKEN],
+    ]));
+    memory.hashes.set('shaley:newsletter:meta', new Map([
+      ['gardener@example.com', '{"page":"/freeze.html"}'],
     ]));
     const res = mockRes();
     await unsubscribe({
@@ -200,6 +203,7 @@ describe('newsletter mail', { concurrency: 1 }, () => {
     assert.match(res.body, /You are unsubscribed/);
     assert.equal(res.body.includes('gardener@example.com'), false);
     assert.equal(memory.sets.get('shaley:newsletter:emails').size, 0);
+    assert.equal(memory.hashes.get('shaley:newsletter:meta').has('gardener@example.com'), false);
   });
 
   test('one-click POST unsubscribe returns a plain confirmation', async () => {

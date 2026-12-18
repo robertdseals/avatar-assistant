@@ -8,17 +8,21 @@
     <meta name="theme-color" content="#1f4a38">
     <meta property="og:title" content="Calendario de siembra del centro de Florida | Shaley Gardens">
     <meta property="og:description" content="Hortalizas y flores mes por mes para el centro de Florida, más consejos de heladas y huracanes, de University of Florida IFAS Extension.">
-    <meta property="og:image" content="https://shaleygardens.com/assets/shaley.jpg">
-    <meta property="og:url" content="https://shaleygardens.com/es/calendar.html">
+    <meta property="og:image" content="https://www.shaleygardens.com/assets/shaley.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Calendario de siembra del centro de Florida | Shaley Gardens">
+    <meta name="twitter:description" content="Hortalizas y flores mes por mes para el centro de Florida, más consejos de heladas y huracanes, de University of Florida IFAS Extension.">
+    <meta name="twitter:image" content="https://www.shaleygardens.com/assets/shaley.jpg">
+    <meta property="og:url" content="https://www.shaleygardens.com/es/calendar.html">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_US">
     <meta property="og:locale:alternate" content="en_US">
     <link rel="icon" href="/assets/logo-mark-web.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/assets/logo-mark-web.png">
-    <link rel="canonical" href="https://shaleygardens.com/es/calendar.html">
-    <link rel="alternate" hreflang="en" href="https://shaleygardens.com/calendar.html">
-    <link rel="alternate" hreflang="es" href="https://shaleygardens.com/es/calendar.html">
-    <link rel="alternate" hreflang="x-default" href="https://shaleygardens.com/calendar.html">
+    <link rel="canonical" href="https://www.shaleygardens.com/es/calendar.html">
+    <link rel="alternate" hreflang="en" href="https://www.shaleygardens.com/calendar.html">
+    <link rel="alternate" hreflang="es" href="https://www.shaleygardens.com/es/calendar.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.shaleygardens.com/calendar.html">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,650;0,6..12,750&display=swap" rel="stylesheet">
@@ -54,10 +58,27 @@
                 <a href="/es/privacy.html">Privacidad</a>
             </nav>
         </header>
+        <section class="signup" aria-labelledby="signupTitle">
+            <h2 id="signupTitle">Notas mensuales para Ocala y la zona 9a</h2>
+            <p>Notas locales de siembra, alertas de heladas y listas de temporada para Ocala, el condado de Marion y The Villages. Una vez al mes, gratis, y cada nota trae un enlace para cancelar la suscripción.</p>
+            <p class="download"><a href="/guides/2026-12-planting-guide.pdf">Descarga gratis: guía de siembra de diciembre (PDF)</a></p>
+            <p class="lang-note">La guía en PDF está en inglés.</p>
+            <form id="signupForm">
+                <label class="sr-only" for="email">Correo electrónico</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Correo electrónico" required>
+                <div class="hp" aria-hidden="true">
+                    <label for="website">Deje esto en blanco</label>
+                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <button class="send" type="submit">Suscribirme</button>
+            </form>
+            <p id="signupNote" role="status"></p>
+        </section>
         <article class="guide">
             <h2>Qué sembrar, mes por mes</h2>
             <p>Estas listas son las secciones del centro de Florida de los calendarios de University of Florida IFAS Gardening Solutions. UF/IFAS llama centro de Florida a la franja entre la State Road 40 y la State Road 70. Eso cubre gran parte del condado de Marion y The Villages. Los jardines al norte de la State Road 40, incluidas partes de Ocala, también deben mirar las listas del norte de Florida en las mismas páginas.</p>
             <p>Enero y febrero en esta lista del centro de Florida incluyen cultivos de temporada cálida, como tomates, pimientos, berenjena, calabaza y melones. En la estación de Ocala, las normales de NOAA de 1991 a 2020 ponen la mediana de la última helada de primavera, una mínima de 32 °F, el 25 de febrero. Más o menos un año de cada diez, la última helada llega después del 21 de marzo. La Florida Vegetable Gardening Guide dice que las hortalizas sensibles al frío sembradas tarde en el invierno pueden dañarse con la escarcha si no se cubren. En Ocala, espere a que el pronóstico ya no muestre una helada, a menudo a fines de febrero y a veces hasta marzo, o use una cubierta antihelada. Mediados o fines de febrero es la mediana, no una promesa de que la escarcha ya terminó.</p>
+            <p>La lista de enero, con el cuidado del césped y de los cítricos en invierno, está en <a href="/es/ocala-january-planting-guide.html">Qué sembrar en Ocala en enero</a>.</p>
             <p>Las hortalizas de abajo están copiadas de la <a href="https://gardeningsolutions.ifas.ufl.edu/infographics-collection/text-version-of-what-to-plant-by-month/">versión en texto de What to Plant by Month</a>. Las flores son las listas de pleno sol del centro de Florida de <a href="https://gardeningsolutions.ifas.ufl.edu/infographics-collection/text-version-of-flowers-to-plant-this-month/">Flowers to Plant This Month</a>. Las listas de flores para sol parcial están en esa misma página. Para el rango de fechas al aire libre de un cultivo, use la <a href="https://ask.ifas.ufl.edu/publication/VH021">Florida Vegetable Gardening Guide</a>.</p>
             <nav class="month-jump" aria-label="Meses">
                 <a href="#january">Ene</a>
@@ -236,20 +257,6 @@
                 <p>Las fechas de siembra pueden cambiar cuando se revisa una publicación. Las páginas enlazadas son el lugar para confirmar una fecha. Esta página es orientación general, no una consulta profesional. Esas publicaciones están en inglés.</p>
             </section>
         </article>
-        <section class="signup" aria-labelledby="signupTitle">
-            <h2 id="signupTitle">Consejos mensuales y gratuitos para el jardín del centro de Florida</h2>
-            <p>Deje su correo para recibir una nota breve cada mes. Cada nota trae un enlace para cancelar la suscripción.</p>
-            <form id="signupForm">
-                <label class="sr-only" for="email">Correo electrónico</label>
-                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Correo electrónico" required>
-                <div class="hp" aria-hidden="true">
-                    <label for="website">Deje esto en blanco</label>
-                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-                </div>
-                <button class="send" type="submit">Suscribirme</button>
-            </form>
-            <p id="signupNote" role="status"></p>
-        </section>
         <footer class="site-footer">
             <p>Las conversaciones se quedan en este navegador durante la visita. Los correos se usan solo para el boletín. Las respuestas de jardinería son orientación general, no un consejo profesional.</p>
             <p>Contacto: <a href="mailto:hello@shaleygardens.com">hello@shaleygardens.com</a></p>

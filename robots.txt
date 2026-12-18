@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shaleygardens.com/sitemap.xml
+Sitemap: https://www.shaleygardens.com/sitemap.xml

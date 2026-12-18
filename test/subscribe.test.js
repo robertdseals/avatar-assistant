@@ -87,10 +87,19 @@ describe('newsletter signup', { concurrency: 1 }, () => {
     assert.match(res.body.message, /signed up/i);
     assert.match(res.body.message, /junk or spam folder/);
     assert.ok(res.body.message.length < 240);
-    assert.deepEqual(writes, [{
+    assert.equal(writes.length, 2);
+    assert.deepEqual(writes[0], {
       url: URL,
       command: ['SADD', 'shaley:newsletter:emails', 'gardener@example.com'],
-    }]);
+    });
+    assert.equal(writes[1].url, URL);
+    assert.deepEqual(writes[1].command.slice(0, 3), ['HSETNX', 'shaley:newsletter:meta', 'gardener@example.com']);
+    const meta = JSON.parse(writes[1].command[3]);
+    assert.equal(meta.page, '');
+    assert.equal(meta.utm_source, '');
+    assert.equal(meta.utm_medium, '');
+    assert.equal(meta.utm_campaign, '');
+    assert.match(meta.subscribedAt, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/);
     assert.equal(JSON.stringify(res.body).includes(TOKEN), false);
   });
 
@@ -166,6 +175,77 @@ describe('newsletter signup', { concurrency: 1 }, () => {
   test('uses the same origin rule as the chat', async () => {
     const res = await call({ email: 'gardener@example.com' }, { origin: 'https://evil.example' });
     assert.equal(res.statusCode, 403);
+  });
+
+  test('stores the signup page and campaign labels without blocking the list', async () => {
+    const writes = [];
+    global.fetch = redisFetch(async (url, command) => {
+      writes.push(command);
+      return { ok: true, text: async () => JSON.stringify({ result: 1 }) };
+    });
+    const ok = await call({
+      email: 'gardener@example.com',
+      page: '/es/ocala-january-planting-guide.html',
+      utm_source: 'newsletter',
+      utm_medium: 'email',
+      utm_campaign: 'week-1',
+    }, { 'x-real-ip': '203.0.113.42' });
+    assert.equal(ok.statusCode, 200);
+    assert.equal(ok.body.status, 'ok');
+    const metaWrite = writes.find((command) => command[0] === 'HSETNX');
+    const meta = JSON.parse(metaWrite[3]);
+    assert.equal(metaWrite[1], 'shaley:newsletter:meta');
+    assert.equal(metaWrite[2], 'gardener@example.com');
+    assert.equal(meta.page, '/es/ocala-january-planting-guide.html');
+    assert.equal(meta.utm_source, 'newsletter');
+    assert.equal(meta.utm_medium, 'email');
+    assert.equal(meta.utm_campaign, 'week-1');
+    assert.equal(JSON.stringify(ok.body).includes('gardener@example.com'), false);
+  });
+
+  test('drops a page or campaign label that is not a safe token', async () => {
+    const { signupMeta } = require('../lib/newsletter');
+    const meta = signupMeta({
+      page: 'https://evil.example/phish',
+      utm_source: 'bad label',
+      utm_medium: 'social',
+      utm_campaign: '../x',
+    }, new Date('2026-12-18T15:00:00.000Z'));
+    assert.deepEqual(meta, {
+      subscribedAt: '2026-12-18T15:00:00.000Z',
+      page: '',
+      utm_source: '',
+      utm_medium: 'social',
+      utm_campaign: '',
+    });
+    const kept = signupMeta({
+      page: '/freeze.html',
+      utm_source: 'ocala-guide',
+      utm_medium: 'site',
+      utm_campaign: 'zone-9a',
+    }, new Date('2026-12-18T15:00:00.000Z'));
+    assert.equal(kept.page, '/freeze.html');
+    assert.equal(kept.utm_source, 'ocala-guide');
+    assert.equal(kept.utm_campaign, 'zone-9a');
+  });
+
+  test('a metadata failure still saves the address', async () => {
+    const writes = [];
+    global.fetch = redisFetch(async (url, command) => {
+      writes.push(command[0]);
+      if (command[0] === 'HSETNX') {
+        return { ok: false, status: 500, text: async () => 'meta down' };
+      }
+      return { ok: true, text: async () => JSON.stringify({ result: 1 }) };
+    });
+    const res = await call({
+      email: 'gardener@example.com',
+      page: '/freeze.html',
+      utm_source: 'home',
+    }, { 'x-real-ip': '203.0.113.43' });
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.status, 'ok');
+    assert.deepEqual(writes, ['SADD', 'HSETNX']);
   });
 
   test('slows repeated signups from one address', async () => {
