@@ -84,7 +84,7 @@ This section is not an issue.
   assert.match(november, /src="\/js\/signup\.js"/);
   assert.match(november, /src="\/js\/site-alert\.js"/);
   assert.match(november, /src="\/_vercel\/insights\/script\.js"/);
-  assert.equal((november.match(/<script/gi) || []).length, 4);
+  assert.equal((november.match(/<script/gi) || []).length, 5);
   assert.equal(/api\/send-newsletter|ADMIN_SEND_TOKEN|RESEND_API_KEY|KV_REST/.test(combined), false);
 });
 
@@ -124,14 +124,15 @@ test('the public archive lists sent issues, newest first, and reuses the home si
   assert.equal(/nothing in this draft has been sent/i.test(issue), false);
   assert.equal(/draft only/i.test(december), false);
   assert.equal(/nothing in this draft has been sent/i.test(december), false);
-  assert.equal(/<script/gi.test(issue) && (issue.match(/<script/gi) || []).length === 4, true);
+  assert.equal(/<script/gi.test(issue) && (issue.match(/<script/gi) || []).length === 5, true);
   assert.match(issue, /src="\/js\/site-alert\.js"/);
   assert.match(issue, /src="\/_vercel\/insights\/script\.js"/);
 
   const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const signup = home.match(/<section class="signup"[\s\S]*?<\/section>/)[0];
   assert.equal((home.match(/id="signupForm"/g) || []).length, 1);
-  assert.match(home, /Free monthly Central Florida garden tips/);
+  assert.match(home, /Monthly notes for Ocala and Zone 9a/);
+  assert.match(home, /freeze alerts/);
   assert.match(archive, new RegExp(signup.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.match(issue, /id="signupForm"/);
   assert.match(fs.readFileSync(path.join(root, 'js/signup.js'), 'utf8'), /\/api\/subscribe/);
@@ -151,8 +152,8 @@ test('the public archive lists sent issues, newest first, and reuses the home si
   for (const file of pages) {
     assert.match(fs.readFileSync(path.join(root, file), 'utf8'), /href="\/newsletters"/);
   }
-  assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /https:\/\/shaleygardens\.com\/newsletters</);
-  assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /https:\/\/shaleygardens\.com\/newsletters\/2026-12-december</);
-  assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /https:\/\/shaleygardens\.com\/newsletters\/2026-11-november</);
+  assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /https:\/\/www\.shaleygardens\.com\/newsletters</);
+  assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /https:\/\/www\.shaleygardens\.com\/newsletters\/2026-12-december</);
+  assert.match(fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8'), /https:\/\/www\.shaleygardens\.com\/newsletters\/2026-11-november</);
   assert.equal(/api\/send-newsletter|ADMIN_SEND_TOKEN|RESEND_API_KEY/.test(`${archive}\n${issue}`), false);
 });

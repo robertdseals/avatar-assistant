@@ -37,7 +37,7 @@ test('local guides are linked, sourced, and in the requested length', () => {
     assert.match(html, /ask\.ifas\.ufl\.edu|gardeningsolutions\.ifas\.ufl\.edu/);
     assert.match(html, /class="sources"/);
     assert.match(home, new RegExp(file.replace('.', '\\.')));
-    assert.match(sitemap, new RegExp(`https://shaleygardens.com/${file}`));
+    assert.match(sitemap, new RegExp(`https://www.shaleygardens.com/${file}`));
     assert.equal(banned.test(html), false);
   }
 

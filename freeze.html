@@ -8,21 +8,27 @@
     <meta name="theme-color" content="#1f4a38">
     <meta property="og:title" content="Protecting your plants from a Central Florida freeze | Shaley Gardens">
     <meta property="og:description" content="Plain freeze-protection steps for Ocala and Central Florida, based on University of Florida IFAS guidance.">
-    <meta property="og:image" content="https://shaleygardens.com/assets/shaley.jpg">
-    <meta property="og:url" content="https://shaleygardens.com/freeze.html">
+    <meta property="og:image" content="https://www.shaleygardens.com/assets/shaley.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Protecting your plants from a Central Florida freeze | Shaley Gardens">
+    <meta name="twitter:description" content="Plain freeze-protection steps for Ocala and Central Florida, based on University of Florida IFAS guidance.">
+    <meta name="twitter:image" content="https://www.shaleygardens.com/assets/shaley.jpg">
+    <meta property="og:url" content="https://www.shaleygardens.com/freeze.html">
     <meta property="og:type" content="article">
     <link rel="icon" href="/assets/logo-mark-web.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/assets/logo-mark-web.png">
-    <link rel="canonical" href="https://shaleygardens.com/freeze.html">
-    <link rel="alternate" hreflang="en" href="https://shaleygardens.com/freeze.html">
-    <link rel="alternate" hreflang="es" href="https://shaleygardens.com/es/freeze.html">
-    <link rel="alternate" hreflang="x-default" href="https://shaleygardens.com/freeze.html">
+    <link rel="canonical" href="https://www.shaleygardens.com/freeze.html">
+    <link rel="alternate" hreflang="en" href="https://www.shaleygardens.com/freeze.html">
+    <link rel="alternate" hreflang="es" href="https://www.shaleygardens.com/es/freeze.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.shaleygardens.com/freeze.html">
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="es_US">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,650;0,6..12,750&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/garden.css">
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Protecting your plants from a Central Florida freeze","description":"How to protect Ocala, Marion County, and Villages plants in a freeze, using University of Florida IFAS guidance for zones 9a and 9b.","image":"https://www.shaleygardens.com/assets/shaley.jpg","inLanguage":"en","mainEntityOfPage":"https://www.shaleygardens.com/freeze.html","author":{"@type":"Organization","name":"Shaley Gardens","url":"https://www.shaleygardens.com/"},"publisher":{"@type":"Organization","name":"Shaley Gardens","logo":{"@type":"ImageObject","url":"https://www.shaleygardens.com/assets/logo-web.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shaley Gardens","item":"https://www.shaleygardens.com/"},{"@type":"ListItem","position":2,"name":"Protecting your plants from a Central Florida freeze","item":"https://www.shaleygardens.com/freeze.html"}]}]}</script>
 </head>
 <body>
     <div class="page">
@@ -54,6 +60,21 @@
                 <a href="/privacy.html">Privacy</a>
             </nav>
         </header>
+        <section class="signup" aria-labelledby="signupTitle">
+            <h2 id="signupTitle">Monthly notes for Ocala and Zone 9a</h2>
+            <p>Local planting notes, freeze alerts, and seasonal checklists for Ocala, Marion County, and The Villages. About once a month, free, and every note has an unsubscribe link.</p>
+            <p class="download"><a href="/guides/2026-12-planting-guide.pdf">Free download: December planting guide (PDF)</a></p>
+            <form id="signupForm">
+                <label class="sr-only" for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Email address" required>
+                <div class="hp" aria-hidden="true">
+                    <label for="website">Leave this blank</label>
+                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <button class="send" type="submit">Sign up</button>
+            </form>
+            <p id="signupNote" role="status"></p>
+        </section>
         <article class="guide">
             <h2>Protecting your plants from a Central Florida freeze</h2>
             <p>Zones 9a and 9b are warm, but they are not freeze-proof. University of Florida IFAS says freezing weather normally occurs in north and central Florida. That includes Ocala, Marion County, and The Villages. At the Ocala station, NOAA’s 1991–2020 climate normals put the median first fall freeze, a low of 32°F, on December 12, and the median last spring freeze on February 25. About one year in ten, the first freeze comes by November 21, or the last freeze comes after March 21. Check the forecast. A calm night can still hurt a tomato, a tropical, or a new planting. This page is the home version of the UF/IFAS guide <a href="https://ask.ifas.ufl.edu/publication/MG025">Cold Protection of Landscape Plants</a>. It is general guidance, not a visit from the Extension office.</p>
@@ -97,6 +118,7 @@
         </footer>
     </div>
     <script src="/js/site-alert.js"></script>
+    <script src="/js/signup.js"></script>
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>

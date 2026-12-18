@@ -8,7 +8,9 @@ const {
 } = require('../lib/guard');
 const {
   SET_KEY,
+  META_KEY,
   normalizeEmail,
+  signupMeta,
   readResendConfig,
   redisCommand,
   welcomeContent,
@@ -57,6 +59,10 @@ async function addSubscriber(config, email) {
   const added = await redisCommand(config, ['SADD', SET_KEY, email]);
   if (typeof added !== 'number') throw new Error('store result');
   return added;
+}
+
+async function saveSignupMeta(config, email, record) {
+  await redisCommand(config, ['HSETNX', META_KEY, email, JSON.stringify(record)]);
 }
 
 async function sendWelcome(redis, email) {
@@ -112,6 +118,12 @@ module.exports = async function handler(req, res) {
   } catch (error) {
     console.error('Newsletter store unavailable');
     return reply(res, 503, { error: copy.later });
+  }
+
+  try {
+    await saveSignupMeta(redis, email, signupMeta(parsed.body));
+  } catch (error) {
+    console.error('Newsletter signup note was not saved');
   }
 
   if (added === 1) {

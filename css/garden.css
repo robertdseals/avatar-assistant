@@ -529,6 +529,11 @@
 
         .signup, .news-latest, .site-footer { padding: 16px; }
 
+        .signup {
+            border-color: rgba(31, 74, 56, 0.35);
+            background: linear-gradient(180deg, rgba(230, 240, 226, 0.96), rgba(255, 253, 248, 0.96));
+        }
+
         .guide { padding: 18px 16px 22px; }
 
         .signup h2, .guide h2, .news-latest h2 { margin: 0 0 8px; font-size: 1.55rem; line-height: 1.2; }

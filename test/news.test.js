@@ -131,8 +131,8 @@ test('news pages, home teasers, navigation, and the sitemap stay in both languag
   assert.match(spanishNews, /href="\/es\/news\.html" aria-current="page">Noticias</);
   assert.match(spanishNews, /Noticias de jardinería en Ocala/);
 
-  assert.match(sitemap, /https:\/\/shaleygardens\.com\/news\.html</);
-  assert.match(sitemap, /https:\/\/shaleygardens\.com\/es\/news\.html</);
+  assert.match(sitemap, /https:\/\/www\.shaleygardens\.com\/news\.html</);
+  assert.match(sitemap, /https:\/\/www\.shaleygardens\.com\/es\/news\.html</);
 
   for (const file of walk(root)) {
     const html = fs.readFileSync(file, 'utf8');

@@ -63,8 +63,8 @@ test('the planting calendar, weather tips, and privacy note stay on plants', () 
   assert.match(fs.readFileSync('index.html', 'utf8'), /mailto:hello@shaleygardens.com/);
   const pages = `${calendar}\n${privacy}\n${fs.readFileSync('index.html', 'utf8')}\n${fs.readFileSync('api/chat.js', 'utf8')}`;
   assert.equal(pages.toLowerCase().includes(['robert', '@'].join('')), false);
-  assert.match(robots, /Sitemap: https:\/\/shaleygardens\.com\/sitemap\.xml/);
-  assert.match(sitemap, /https:\/\/shaleygardens\.com\/calendar\.html/);
+  assert.match(robots, /Sitemap: https:\/\/www\.shaleygardens\.com\/sitemap\.xml/);
+  assert.match(sitemap, /https:\/\/www\.shaleygardens\.com\/calendar\.html/);
   assert.equal(/\b(seafood|shrimp|oyster|lobster|scallop|tuna|salmon)\b/i.test(pages), false);
 });
 
