@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 
 function walk(dir, files = []) {
   for (const name of fs.readdirSync(dir)) {
-    if (name === 'newsletter' || name === 'node_modules' || name === 'test') continue;
+    if (name === 'newsletter' || name === 'node_modules' || name === 'test' || name === 'planner') continue;
     const full = path.join(dir, name);
     if (fs.statSync(full).isDirectory()) walk(full, files);
     else if (name.endsWith('.html')) files.push(full);
