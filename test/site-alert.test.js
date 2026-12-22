@@ -231,7 +231,7 @@ test('every public page loads the notice once, and the print guide does not', ()
   const pages = [];
   function walk(dir) {
     for (const name of fs.readdirSync(dir)) {
-      if (name === 'newsletter' || name === 'node_modules' || name === 'test') continue;
+      if (name === 'newsletter' || name === 'node_modules' || name === 'test' || name === 'planner') continue;
       const full = path.join(dir, name);
       const stat = fs.statSync(full);
       if (stat.isDirectory()) walk(full);

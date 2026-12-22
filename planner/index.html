@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Free Ocala garden planner | Florida planting calendar app | Shaley Gardens</title>
+  <meta name="description" content="Free Ocala garden planner and Florida planting calendar app. Zone 9a frost dates, seed-start and transplant timing, seed inventory, and an offline garden journal from Shaley Gardens." />
+  <meta name="theme-color" content="#234232" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ocala Planner" />
+  <meta property="og:title" content="Free Ocala garden planner | Florida planting calendar app" />
+  <meta property="og:description" content="Plan seed starts, transplants, and frost dates for Ocala Zone 9a. Works offline and installs on your phone." />
+  <meta property="og:image" content="https://www.shaleygardens.com/assets/shaley.jpg" />
+  <meta property="og:url" content="https://www.shaleygardens.com/planner/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Ocala garden planner | Florida planting calendar app" />
+  <meta name="twitter:description" content="Plan seed starts, transplants, and frost dates for Ocala Zone 9a. Works offline and installs on your phone." />
+  <meta name="twitter:image" content="https://www.shaleygardens.com/assets/shaley.jpg" />
+  <link rel="canonical" href="https://www.shaleygardens.com/planner/" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png?v=3" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=3" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Shaley Gardens Ocala garden planner","url":"https://www.shaleygardens.com/planner/","description":"Free Ocala garden planner and Florida planting calendar app with Zone 9a frost dates, seed starting, and an offline journal.","applicationCategory":"LifestyleApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Shaley Gardens","url":"https://www.shaleygardens.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Shaley Gardens","item":"https://www.shaleygardens.com/"},{"@type":"ListItem","position":2,"name":"Ocala garden planner","item":"https://www.shaleygardens.com/planner/"}]}]}</script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <img src="./assets/icon-192.png?v=3" alt="Shaley Gardens logo" class="brand-icon" />
+        <div>
+          <div class="brand-name">Shaley Gardens</div>
+          <div class="brand-sub">Garden Field Journal</div>
+          <a class="shaley-credit" href="/">by Shaley Gardens</a>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <div class="sidebar-location">
+        <button class="location-card-btn" id="sidebarSettingsBtn" type="button">
+          <span class="loc-zone-pill" id="sidebarZonePill">9a</span>
+          <span class="loc-text">
+            <span class="loc-name" id="sidebarLocName">Ocala, FL</span>
+            <span class="loc-frost" id="sidebarFrostLine">Last frost Feb 25</span>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <!-- Mobile Top Bar -->
+      <header class="mobile-topbar">
+        <div class="mobile-brand">
+          <img src="./assets/icon-192.png?v=3" alt="Shaley Gardens logo" />
+          <span class="mobile-brand-name">Shaley Gardens</span>
+          <a class="shaley-credit" href="/">by Shaley Gardens</a>
+        </div>
+        <div class="topbar-actions">
+          <button class="zone-chip-btn" id="mobileZoneBtn" type="button" aria-label="Configure growing zone and frost dates">
+            <span id="mobileZoneLabel">Zone 9a</span>
+          </button>
+          <button class="icon-btn" id="mobileSettingsBtn" type="button" aria-label="Open settings and backup">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active View Container -->
+      <main class="content-wrap" id="appView" tabindex="-1"></main>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation"></nav>
+  </div>
+
+  <!-- Modal Portal -->
+  <div id="modalRoot"></div>
+  <!-- Toast Portal -->
+  <div id="toastRoot" aria-live="polite"></div>
+  <div id="shaleySignupRoot"></div>
+
+  <script src="./data/zones.js"></script>
+  <script src="./data/plants.js"></script>
+  <script src="./shaley.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

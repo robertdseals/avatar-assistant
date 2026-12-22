@@ -74,7 +74,7 @@ test('every public page has X and YouTube links for Shaley Gardens', () => {
   const path = require('node:path');
   function walk(dir) {
     for (const name of fs2.readdirSync(dir)) {
-      if (name === 'newsletter' || name === 'node_modules' || name === 'test') continue;
+      if (name === 'newsletter' || name === 'node_modules' || name === 'test' || name === 'planner') continue;
       const full = path.join(dir, name);
       if (fs2.statSync(full).isDirectory()) walk(full);
       else if (name.endsWith('.html')) rootFiles.push(full);

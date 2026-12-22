@@ -3,5 +3,27 @@
     "api/send-newsletter.js": {
       "maxDuration": 60
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/planner",
+      "destination": "/planner/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/planner/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache" },
+        { "key": "Service-Worker-Allowed", "value": "/planner/" }
+      ]
+    },
+    {
+      "source": "/planner/manifest.webmanifest",
+      "headers": [
+        { "key": "Content-Type", "value": "application/manifest+json" }
+      ]
+    }
+  ]
 }
