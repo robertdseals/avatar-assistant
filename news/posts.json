@@ -41,6 +41,27 @@
           "url": "https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401"
         }
       }
+    },
+    {
+      "id": "2026-12-23-ocala-christmas-eve-low-36",
+      "date": "2026-12-23",
+      "category": "weather",
+      "title": "Ocala forecast low around 36°F Christmas Eve night",
+      "summary": "The National Weather Service forecast for Ocala calls for a low around 36°F Thursday night, December 24, into Christmas morning. No frost advisory, freeze watch, or freeze warning is active for Marion County.",
+      "body": "The National Weather Service point forecast for Ocala (29.1872, -82.1401, grid JAX 52,13), updated at 1:16 a.m. ET on Wednesday, December 23, 2026, says for Thursday Night: “Showers and thunderstorms before 1am. Mostly cloudy. Low around 36, with temperatures rising to around 37 overnight. Wind chill values as low as 29. Northwest wind 8 to 13 mph, with gusts as high as 24 mph. Chance of precipitation is 80%.” The hourly forecast puts the temperature at 36°F at 6 a.m. and 7 a.m. ET on Friday, December 25, after 37°F at 5 a.m. and before 38°F at 8 a.m.\n\nNo active alerts were listed for this Ocala point, for forecast zone FLZ240, or for Marion County zone FLC083 when checked Wednesday morning. The active-alerts feed for that point was updated at 2026-12-23T12:00:21+00:00. The forecast text for Thursday Night does not mention frost.\n\nA low around 36°F is close to frost. Cover tender plants, including warm-season vegetables and tropicals, with fabric that reaches the ground Christmas Eve afternoon, and remove the covers mid-morning once temperatures rise. Longer steps are on the [freeze protection page](/freeze.html). This note was checked against the [National Weather Service forecast for Ocala](https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401) and the [active alerts for this Ocala point](https://api.weather.gov/alerts/active?point=29.1872,-82.1401).",
+      "source": {
+        "name": "National Weather Service forecast for Ocala",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401"
+      },
+      "es": {
+        "title": "El pronóstico de Ocala baja a alrededor de 36 °F la noche de Nochebuena",
+        "summary": "El pronóstico del Servicio Meteorológico Nacional para Ocala indica una mínima de alrededor de 36 °F la noche del jueves 24 de diciembre, hacia la mañana de Navidad. No hay aviso de helada, vigilancia de congelación ni advertencia de congelación activos para el condado de Marion.",
+        "body": "El pronóstico puntual del Servicio Meteorológico Nacional para Ocala (29.1872, -82.1401, cuadrícula JAX 52,13), actualizado a las 1:16 a.m. ET del miércoles 23 de diciembre de 2026, dice para el jueves por la noche: “Showers and thunderstorms before 1am. Mostly cloudy. Low around 36, with temperatures rising to around 37 overnight. Wind chill values as low as 29. Northwest wind 8 to 13 mph, with gusts as high as 24 mph. Chance of precipitation is 80%.” En español: chubascos y tormentas antes de la 1 a.m.; mayormente nublado, con una mínima alrededor de 36 y temperaturas que suben a alrededor de 37 durante la madrugada; sensación térmica tan baja como 29; viento del noroeste de 8 a 13 mph, con ráfagas de hasta 24 mph; probabilidad de precipitación del 80%. El pronóstico por horas pone la temperatura en 36 °F a las 6 a.m. y a las 7 a.m. ET del viernes 25 de diciembre, después de 37 °F a las 5 a.m. y antes de 38 °F a las 8 a.m.\n\nNo había alertas activas para este punto de Ocala, para la zona de pronóstico FLZ240 ni para la zona del condado de Marion FLC083 al revisarlas el miércoles por la mañana. El listado de alertas activas para ese punto se actualizó a las 2026-12-23T12:00:21+00:00. El texto del pronóstico para el jueves por la noche no menciona escarcha.\n\nUna mínima alrededor de 36 °F está cerca de la helada. Cubra las plantas tiernas, entre ellas las hortalizas de temporada cálida y las tropicales, con tela que llegue hasta el suelo la tarde de Nochebuena, y quite las cubiertas a media mañana cuando suba la temperatura. Los pasos más largos están en la [guía de protección contra heladas](/es/freeze.html). Esta nota se contrastó con el [pronóstico del Servicio Meteorológico Nacional para Ocala](https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401) y las [alertas activas para este punto de Ocala](https://api.weather.gov/alerts/active?point=29.1872,-82.1401).",
+        "source": {
+          "name": "Pronóstico del Servicio Meteorológico Nacional para Ocala",
+          "url": "https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401"
+        }
+      }
     }
   ]
 }
