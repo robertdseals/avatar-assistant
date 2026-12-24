@@ -91,6 +91,68 @@ test('homepage and guides navigation link to the planner in both languages', () 
   assert.match(read('es/guides/index.html'), /href="\/planner\/">Planificador</);
 });
 
+test('every site nav links to the planner and magazine in both languages', () => {
+  const files = [];
+  function walk(dir) {
+    for (const name of fs.readdirSync(dir)) {
+      if (name === 'newsletter' || name === 'node_modules' || name === 'test' || name === 'planner') continue;
+      const full = path.join(dir, name);
+      if (fs.statSync(full).isDirectory()) walk(full);
+      else if (name.endsWith('.html')) files.push(full);
+    }
+  }
+  walk(root);
+  assert.ok(files.length >= 20);
+  for (const file of files) {
+    const html = fs.readFileSync(file, 'utf8');
+    const rel = path.relative(root, file);
+    const nav = html.match(/<nav class="nav"[\s\S]*?<\/nav>/);
+    assert.ok(nav, rel);
+    const spanish = rel === 'es' || rel.startsWith(`es${path.sep}`);
+    if (spanish) {
+      assert.match(nav[0], /href="\/planner\/">Planificador</, rel);
+      assert.match(nav[0], /href="\/es\/magazine\.html"/, rel);
+    } else {
+      assert.match(nav[0], /href="\/planner\/">Garden planner</, rel);
+      assert.match(nav[0], /href="\/magazine\.html"/, rel);
+    }
+  }
+  assert.match(read('lib/newsletter-pages.js'), /\['\/planner\/', 'Garden planner'\]/);
+  assert.match(read('lib/newsletter-pages.js'), /\['\/magazine\.html', 'Magazine'\]/);
+  assert.match(read('lib/newsletter-pages.js'), /\['\/planner\/', 'Planificador'\]/);
+  assert.match(read('lib/newsletter-pages.js'), /\['\/es\/magazine\.html', 'Revista'\]/);
+});
+
+test('homepages feature the seed planner and winter magazine above the signup', () => {
+  const home = read('index.html');
+  const spanish = read('es/index.html');
+  assert.match(home, /class="home-features"/);
+  assert.match(home, /Free Seed Planner app/);
+  assert.match(home, /href="\/planner\/"/);
+  assert.match(home, /Growing in Central Florida, Winter 2026-27 magazine/);
+  assert.match(home, /href="\/magazine\.html"/);
+  assert.match(home, /src="\/magazine\/winter-2026-27-cover\.jpg"/);
+  assert.match(home, /href="\/magazine\/growing-in-central-florida-winter-2026-27\.pdf"/);
+  assert.match(home, /Download PDF/);
+  assert.ok(home.indexOf('class="home-features"') < home.indexOf('id="signupForm"'));
+  assert.ok(home.indexOf('class="home-features"') < home.indexOf('class="nav"'));
+  assert.match(spanish, /class="home-features"/);
+  assert.match(spanish, /App gratuita del planificador de semillas/);
+  assert.match(spanish, /href="\/planner\/"/);
+  assert.match(spanish, /href="\/es\/magazine\.html"/);
+  assert.match(spanish, /src="\/magazine\/winter-2026-27-cover\.jpg"/);
+  assert.match(spanish, /href="\/magazine\/growing-in-central-florida-winter-2026-27\.pdf"/);
+  assert.match(spanish, /Descargar PDF/);
+  assert.ok(spanish.indexOf('class="home-features"') < spanish.indexOf('id="signupForm"'));
+  assert.ok(spanish.indexOf('class="home-features"') < spanish.indexOf('class="nav"'));
+  assert.equal(fs.existsSync(path.join(root, 'magazine/winter-2026-27-cover.jpg')), true);
+  assert.match(home, /<body class="page-home">/);
+  assert.match(spanish, /<body class="page-home">/);
+  assert.match(read('css/garden.css'), /\.home-features \{/);
+  assert.match(read('css/garden.css'), /\.home-feature-grid \{/);
+  assert.match(read('css/garden.css'), /\.page-home \.site-logo \{/);
+});
+
 test('planner signup uses the existing subscribe payload and stays dismissible', () => {
   const shaley = read('planner/shaley.js');
   assert.match(shaley, /Get monthly Ocala planting reminders/);
