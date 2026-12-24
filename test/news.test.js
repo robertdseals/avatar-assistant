@@ -66,12 +66,33 @@ test('news posts parse and include the required fields', () => {
     assert.ok(seed.es.body.includes(phrase), phrase);
   }
 
+  const freezeNight = parsed.posts.find((post) => post.id === '2026-12-24-ocala-christmas-night-freeze-32');
+  assert.ok(freezeNight);
+  assert.equal(freezeNight.date, '2026-12-24');
+  assert.equal(freezeNight.title, 'Christmas night freeze: Ocala low near 32°F Friday');
+  for (const phrase of [
+    'Low around 35',
+    'Chance of precipitation is 100%',
+    'Low around 32',
+    'Wind chill values as low as 29',
+    '/freeze.html',
+  ]) {
+    assert.ok(freezeNight.body.includes(phrase), phrase);
+  }
+  for (const phrase of ['32', '35', '29', '/es/freeze.html']) {
+    assert.ok(freezeNight.es.body.includes(phrase), phrase);
+  }
+
   const latest = renderLatestNewsHtml(parsed.posts, 'en', 3);
   const feed = renderNewsFeedHtml(parsed.posts, 'es');
-  assert.match(latest, /Frost advisory for Ocala and Marion County until 9 a\.m\. Thursday/);
-  assert.match(latest, /href="\/news\.html#2026-12-17-frost-advisory"/);
+  const feedEn = renderNewsFeedHtml(parsed.posts, 'en');
+  assert.match(latest, /Christmas night freeze: Ocala low near 32°F Friday/);
+  assert.match(latest, /href="\/news\.html#2026-12-24-ocala-christmas-night-freeze-32"/);
+  assert.match(feedEn, /Frost advisory for Ocala and Marion County until 9 a\.m\. Thursday/);
+  assert.match(feedEn, /id="2026-12-17-frost-advisory"/);
   assert.match(feed, /Aviso de helada para Ocala/);
   assert.match(feed, /href="\/es\/freeze\.html"/);
+  assert.match(feed, /Congelación la noche de Navidad/);
   assert.equal((latest.match(/<li>/g) || []).length <= 3, true);
 });
 
