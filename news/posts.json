@@ -83,6 +83,27 @@
           "url": "https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401"
         }
       }
+    },
+    {
+      "id": "2026-12-25-freeze-warning",
+      "date": "2026-12-25",
+      "category": "freeze",
+      "title": "NWS Freeze Warning for Marion County tonight: Ocala low near 32°F",
+      "summary": "The National Weather Service in Jacksonville issued a Freeze Warning on December 25, 2026 at 11:54 AM EST, in effect from 10:00 PM EST December 25 until 9:00 AM EST December 26. The warning area includes Eastern Marion, Central Marion, and Western Marion. The Ocala forecast for tonight calls for widespread frost after 11pm and a low around 32°F.",
+      "body": "The National Weather Service in Jacksonville issued a Freeze Warning on December 25, 2026 at 11:54 AM EST. The warning is in effect from 10:00 PM EST December 25 until 9:00 AM EST December 26. The warning area includes Eastern Marion, Central Marion, and Western Marion.\n\nThe alert says sub-freezing temperatures as low as 25 are expected across portions of northeast and northern Florida and southeast Georgia. That 25 figure applies to the broader warning area. The Ocala point forecast for tonight is a low around 32. The alert says: “Take steps now to protect tender plants from the cold.” Temperatures in these National Weather Service products are degrees Fahrenheit.\n\nThe Ocala point forecast for tonight: widespread frost after 11pm, low around 32, temperatures rising to around 33 overnight, wind chill as low as 29, north wind 1 to 5 mph.\n\nThe December 24 note said no active alerts were listed at the time. This Freeze Warning updates that note.\n\nTake steps now to protect tender plants from the cold. Longer steps are on the [freeze protection page](/freeze.html). This note was checked against [National Weather Service Jacksonville](https://www.weather.gov/jax/) and the [National Weather Service forecast for Ocala](https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401).",
+      "source": {
+        "name": "National Weather Service Jacksonville",
+        "url": "https://www.weather.gov/jax/"
+      },
+      "es": {
+        "title": "Advertencia de congelación del NWS para el condado de Marion esta noche: mínima en Ocala cerca de 32 °F",
+        "summary": "El Servicio Meteorológico Nacional en Jacksonville emitió una advertencia de congelación el 25 de diciembre de 2026 a las 11:54 a.m. EST, vigente desde las 10:00 p.m. EST del 25 de diciembre hasta las 9:00 a.m. EST del 26 de diciembre. El área de la advertencia incluye el este, el centro y el oeste del condado de Marion. El pronóstico de Ocala para esta noche anuncia escarcha generalizada después de las 11 p.m. y una mínima alrededor de 32 °F.",
+        "body": "El Servicio Meteorológico Nacional en Jacksonville emitió una advertencia de congelación (Freeze Warning) el 25 de diciembre de 2026 a las 11:54 a.m. EST. La advertencia rige desde las 10:00 p.m. EST del 25 de diciembre hasta las 9:00 a.m. EST del 26 de diciembre. El área de la advertencia incluye el este, el centro y el oeste del condado de Marion.\n\nLa alerta dice que se esperan temperaturas bajo el punto de congelación, tan bajas como 25, en partes del noreste y del norte de Florida y del sureste de Georgia. Esa cifra de 25 corresponde al área más amplia de la advertencia. El pronóstico puntual de Ocala para esta noche es una mínima alrededor de 32. La alerta dice: “Take steps now to protect tender plants from the cold.” En español: tome medidas ahora para proteger del frío las plantas tiernas. Las temperaturas de estos productos del Servicio Meteorológico Nacional están en grados Fahrenheit.\n\nEl pronóstico puntual de Ocala para esta noche: escarcha generalizada después de las 11 p.m., mínima alrededor de 32, temperaturas que suben a alrededor de 33 durante la madrugada, sensación térmica tan baja como 29, viento del norte de 1 a 5 mph.\n\nLa nota del 24 de diciembre decía que en ese momento no había alertas activas. Esta advertencia de congelación actualiza esa nota.\n\nTome medidas ahora para proteger del frío las plantas tiernas. Los pasos más largos están en la [guía de protección contra heladas](/es/freeze.html). Esta nota se contrastó con el [Servicio Meteorológico Nacional en Jacksonville](https://www.weather.gov/jax/) y el [pronóstico del Servicio Meteorológico Nacional para Ocala](https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401).",
+        "source": {
+          "name": "Servicio Meteorológico Nacional en Jacksonville",
+          "url": "https://www.weather.gov/jax/"
+        }
+      }
     }
   ]
 }
