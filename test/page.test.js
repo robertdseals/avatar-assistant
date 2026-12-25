@@ -16,7 +16,7 @@ test('the page is branded as Shaley Gardens and built for phones', () => {
   assert.match(chat, /history/);
   assert.match(chat, /\/api\/speak/);
   assert.match(html, /Your friendly garden helper for Ocala and Central Florida/);
-  assert.match(html, /What can I plant in December\?/);
+  assert.match(html, /What can I plant in January\?/);
   assert.match(html, /How do I protect my plants on a cold night\?/);
   assert.match(html, /How do I protect plants from a freeze\?/);
   assert.match(html, /What grass grows best in sandy soil\?/);

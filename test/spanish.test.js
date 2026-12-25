@@ -44,9 +44,9 @@ test('the Spanish home is translated and the English home stays English', () => 
   const spanish = fs.readFileSync(path.join(root, 'es/index.html'), 'utf8');
   const chat = fs.readFileSync(path.join(root, 'js/chat.js'), 'utf8');
   assert.match(home, /Your friendly garden helper for Ocala and Central Florida/);
-  assert.match(home, /What can I plant in December\?/);
+  assert.match(home, /What can I plant in January\?/);
   assert.match(spanish, /Su ayudante amable de jardinería para Ocala y el centro de Florida/);
-  assert.match(spanish, /¿Qué puedo sembrar en diciembre\?/);
+  assert.match(spanish, /¿Qué puedo sembrar en enero\?/);
   assert.match(spanish, /Suscribirme/);
   assert.match(spanish, /La guía en PDF está en inglés/);
   assert.match(spanish, /href="\/guides\/2026-12-planting-guide\.pdf"/);
