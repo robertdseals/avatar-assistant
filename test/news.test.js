@@ -83,9 +83,37 @@ test('news posts parse and include the required fields', () => {
     assert.ok(freezeNight.es.body.includes(phrase), phrase);
   }
 
+  const freezeWarning = parsed.posts.find((post) => post.id === '2026-12-25-freeze-warning');
+  assert.ok(freezeWarning);
+  assert.equal(freezeWarning.date, '2026-12-25');
+  assert.equal(freezeWarning.category, 'freeze');
+  assert.equal(freezeWarning.title, 'NWS Freeze Warning for Marion County tonight: Ocala low near 32°F');
+  for (const phrase of [
+    'Freeze Warning on December 25, 2026 at 11:54 AM EST',
+    '10:00 PM EST December 25 until 9:00 AM EST December 26',
+    'Eastern Marion, Central Marion, and Western Marion',
+    'sub-freezing temperatures as low as 25',
+    'Take steps now to protect tender plants from the cold.',
+    'widespread frost after 11pm',
+    'low around 32',
+    'temperatures rising to around 33 overnight',
+    'wind chill as low as 29',
+    'north wind 1 to 5 mph',
+    'December 24 note said no active alerts were listed',
+    '/freeze.html',
+  ]) {
+    assert.ok(freezeWarning.body.includes(phrase), phrase);
+  }
+  assert.equal(freezeWarning.body.includes('Ocala') && /Ocala.{0,40}25/.test(freezeWarning.body), false);
+  for (const phrase of ['32', '25', '29', '11:54', '/es/freeze.html']) {
+    assert.ok(freezeWarning.es.body.includes(phrase), phrase);
+  }
+
   const latest = renderLatestNewsHtml(parsed.posts, 'en', 3);
   const feed = renderNewsFeedHtml(parsed.posts, 'es');
   const feedEn = renderNewsFeedHtml(parsed.posts, 'en');
+  assert.match(latest, /NWS Freeze Warning for Marion County tonight: Ocala low near 32°F/);
+  assert.match(latest, /href="\/news\.html#2026-12-25-freeze-warning"/);
   assert.match(latest, /Christmas night freeze: Ocala low near 32°F Friday/);
   assert.match(latest, /href="\/news\.html#2026-12-24-ocala-christmas-night-freeze-32"/);
   assert.match(feedEn, /Frost advisory for Ocala and Marion County until 9 a\.m\. Thursday/);
