@@ -104,6 +104,27 @@
           "url": "https://www.weather.gov/jax/"
         }
       }
+    },
+    {
+      "id": "2026-12-29-ocala-patchy-frost-35",
+      "date": "2026-12-29",
+      "category": "weather",
+      "title": "Ocala forecast: patchy frost and a low around 35°F Tuesday night",
+      "summary": "The National Weather Service forecast for Ocala calls for a low around 35°F Tuesday night, December 29, into Wednesday morning, December 30, with mostly clear skies then patchy frost. No frost advisory, freeze watch, or freeze warning is active for Marion County.",
+      "body": "The National Weather Service point forecast for Ocala (29.1872, -82.1401, grid JAX 52,13), updated at 4:21 a.m. ET on Monday, December 28, 2026, says for Tuesday Night: “Mostly Clear then Patchy Frost.” The detailed forecast is: “Patchy frost after 5am. Mostly clear. Low around 35, with temperatures rising to around 37 overnight. Northwest wind around 3 mph.” The hourly forecast puts the temperature at 35°F at 6:00 a.m. and 7:00 a.m. ET on Wednesday, December 30, with Patchy Frost, after 37°F at 5 a.m. and before 38°F at 8 a.m.\n\nNo active alerts were listed for this Ocala point, for forecast zone FLZ240, or for Marion County zone FLC083 when checked Monday morning. The active-alerts feed for that point was updated at 2026-12-28T12:03:35+00:00.\n\nA low around 35°F with patchy frost can still hurt tender plants in Ocala, Zone 9a. Move tender potted plants indoors or into a garage or other shelter before Tuesday evening. Cover tender ornamentals and vegetables with frost cloth that reaches the ground before dusk, and remove the covers Wednesday mid-morning once temperatures rise. Do not prune foliage damaged in the Christmas freeze until spring. Longer steps are on the [freeze protection page](/freeze.html). This note was checked against the [National Weather Service forecast for Ocala](https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401) and the [active alerts for this Ocala point](https://api.weather.gov/alerts/active?point=29.1872,-82.1401).",
+      "source": {
+        "name": "National Weather Service forecast for Ocala",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401"
+      },
+      "es": {
+        "title": "Pronóstico de Ocala: escarcha dispersa y mínima alrededor de 35 °F el martes por la noche",
+        "summary": "El pronóstico del Servicio Meteorológico Nacional para Ocala indica una mínima de alrededor de 35 °F la noche del martes 29 de diciembre, hacia la mañana del miércoles 30, con cielo mayormente despejado y luego escarcha dispersa. No hay aviso de helada, vigilancia de congelación ni advertencia de congelación activos para el condado de Marion.",
+        "body": "El pronóstico puntual del Servicio Meteorológico Nacional para Ocala (29.1872, -82.1401, cuadrícula JAX 52,13), actualizado a las 4:21 a.m. ET del lunes 28 de diciembre de 2026, dice para el martes por la noche: “Mostly Clear then Patchy Frost.” En español: mayormente despejado y luego escarcha dispersa. El pronóstico detallado es: “Patchy frost after 5am. Mostly clear. Low around 35, with temperatures rising to around 37 overnight. Northwest wind around 3 mph.” En español: escarcha dispersa después de las 5 a.m.; mayormente despejado, con una mínima alrededor de 35 y temperaturas que suben a alrededor de 37 durante la madrugada; viento del noroeste de alrededor de 3 mph. El pronóstico por horas pone la temperatura en 35 °F a las 6:00 a.m. y a las 7:00 a.m. ET del miércoles 30 de diciembre, con escarcha dispersa, después de 37 °F a las 5 a.m. y antes de 38 °F a las 8 a.m.\n\nNo había alertas activas para este punto de Ocala, para la zona de pronóstico FLZ240 ni para la zona del condado de Marion FLC083 al revisarlas el lunes por la mañana. El listado de alertas activas para ese punto se actualizó a las 2026-12-28T12:03:35+00:00.\n\nUna mínima alrededor de 35 °F con escarcha dispersa todavía puede dañar las plantas tiernas en Ocala, zona 9a. Meta las macetas tiernas en el interior, o en un garaje u otro refugio, antes del martes por la tarde. Cubra las ornamentales y las hortalizas tiernas con tela antihelada que llegue hasta el suelo antes del anochecer, y quite las cubiertas el miércoles a media mañana cuando suba la temperatura. No pode el follaje dañado en la congelación de Navidad hasta la primavera. Los pasos más largos están en la [guía de protección contra heladas](/es/freeze.html). Esta nota se contrastó con el [pronóstico del Servicio Meteorológico Nacional para Ocala](https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401) y las [alertas activas para este punto de Ocala](https://api.weather.gov/alerts/active?point=29.1872,-82.1401).",
+        "source": {
+          "name": "Pronóstico del Servicio Meteorológico Nacional para Ocala",
+          "url": "https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401"
+        }
+      }
     }
   ]
 }
