@@ -83,6 +83,23 @@ test('news posts parse and include the required fields', () => {
     assert.ok(freezeNight.es.body.includes(phrase), phrase);
   }
 
+  const patchyFrost = parsed.posts.find((post) => post.id === '2026-12-29-ocala-patchy-frost-35');
+  assert.ok(patchyFrost);
+  assert.equal(patchyFrost.date, '2026-12-29');
+  assert.equal(patchyFrost.title, 'Ocala forecast: patchy frost and a low around 35°F Tuesday night');
+  for (const phrase of [
+    'Mostly Clear then Patchy Frost',
+    'Patchy frost after 5am. Mostly clear. Low around 35, with temperatures rising to around 37 overnight. Northwest wind around 3 mph.',
+    '35°F at 6:00 a.m. and 7:00 a.m. ET on Wednesday, December 30',
+    'Patchy Frost',
+    '/freeze.html',
+  ]) {
+    assert.ok(patchyFrost.body.includes(phrase), phrase);
+  }
+  for (const phrase of ['35', '37', '6:00', '7:00', '/es/freeze.html']) {
+    assert.ok(patchyFrost.es.body.includes(phrase), phrase);
+  }
+
   const freezeWarning = parsed.posts.find((post) => post.id === '2026-12-25-freeze-warning');
   assert.ok(freezeWarning);
   assert.equal(freezeWarning.date, '2026-12-25');
@@ -112,6 +129,8 @@ test('news posts parse and include the required fields', () => {
   const latest = renderLatestNewsHtml(parsed.posts, 'en', 3);
   const feed = renderNewsFeedHtml(parsed.posts, 'es');
   const feedEn = renderNewsFeedHtml(parsed.posts, 'en');
+  assert.match(latest, /Ocala forecast: patchy frost and a low around 35°F Tuesday night/);
+  assert.match(latest, /href="\/news\.html#2026-12-29-ocala-patchy-frost-35"/);
   assert.match(latest, /NWS Freeze Warning for Marion County tonight: Ocala low near 32°F/);
   assert.match(latest, /href="\/news\.html#2026-12-25-freeze-warning"/);
   assert.match(latest, /Christmas night freeze: Ocala low near 32°F Friday/);
