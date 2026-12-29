@@ -101,10 +101,11 @@
       if (error) errors.push(`posts[${index}]: ${error}`);
       else {
         ids.add(post.id);
-        posts.push(post);
+        posts.push(Object.assign({ _order: index }, post));
       }
     });
-    posts.sort((left, right) => right.date.localeCompare(left.date) || right.id.localeCompare(left.id));
+    posts.sort((left, right) => right.date.localeCompare(left.date) || (right._order - left._order) || right.id.localeCompare(left.id));
+    posts.forEach((post) => { delete post._order; });
     return { posts, errors };
   }
 
