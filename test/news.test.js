@@ -122,6 +122,28 @@ test('news posts parse and include the required fields', () => {
     assert.ok(frostAdvisory.es.body.includes(phrase), phrase);
   }
 
+  const thursdayFrost = parsed.posts.find((post) => post.id === '2026-12-30-frost-advisory-33');
+  assert.ok(thursdayFrost);
+  assert.equal(thursdayFrost.date, '2026-12-30');
+  assert.equal(thursdayFrost.category, 'frost');
+  assert.equal(thursdayFrost.title, 'NWS Frost Advisory for Marion County: Ocala low around 33°F Wednesday night');
+  for (const phrase of [
+    'Frost Advisory on December 30, 2026 at 12:54 AM EST',
+    '1:00 AM to 8:00 AM EST Thursday, December 31',
+    'Western Putnam, Central Marion, and Western Marion',
+    'Temperatures as low as 33 will result in frost formation.',
+    'Frost could harm sensitive outdoor vegetation. Sensitive outdoor plants may be killed if left uncovered.',
+    'Take steps now to protect tender plants from the cold.',
+    'areas of frost after 10 PM, partly cloudy, a low around 33, with temperatures rising to around 35 overnight, and a north wind of 0 to 3 mph',
+    'second frost night in a row',
+    '/freeze.html',
+  ]) {
+    assert.ok(thursdayFrost.body.includes(phrase), phrase);
+  }
+  for (const phrase of ['33', '35', '12:54', '/es/freeze.html']) {
+    assert.ok(thursdayFrost.es.body.includes(phrase), phrase);
+  }
+
   const freezeWarning = parsed.posts.find((post) => post.id === '2026-12-25-freeze-warning');
   assert.ok(freezeWarning);
   assert.equal(freezeWarning.date, '2026-12-25');
@@ -151,15 +173,18 @@ test('news posts parse and include the required fields', () => {
   const latest = renderLatestNewsHtml(parsed.posts, 'en', 3);
   const feed = renderNewsFeedHtml(parsed.posts, 'es');
   const feedEn = renderNewsFeedHtml(parsed.posts, 'en');
+  assert.match(latest, /NWS Frost Advisory for Marion County: Ocala low around 33°F Wednesday night/);
+  assert.match(latest, /href="\/news\.html#2026-12-30-frost-advisory-33"/);
   assert.match(latest, /NWS Frost Advisory for Marion County: Ocala low around 34°F Tuesday night/);
   assert.match(latest, /href="\/news\.html#2026-12-29-frost-advisory-33"/);
   assert.match(latest, /Ocala forecast: patchy frost and a low around 35°F Tuesday night/);
   assert.match(latest, /href="\/news\.html#2026-12-29-ocala-patchy-frost-35"/);
-  assert.match(latest, /NWS Freeze Warning for Marion County tonight: Ocala low near 32°F/);
-  assert.match(latest, /href="\/news\.html#2026-12-25-freeze-warning"/);
-  assert.equal(parsed.posts[0].id, '2026-12-29-frost-advisory-33');
+  assert.equal(parsed.posts[0].id, '2026-12-30-frost-advisory-33');
+  assert.match(feedEn, /NWS Frost Advisory for Marion County: Ocala low around 33°F Wednesday night/);
+  assert.match(feedEn, /id="2026-12-30-frost-advisory-33"/);
   assert.match(feedEn, /NWS Frost Advisory for Marion County: Ocala low around 34°F Tuesday night/);
   assert.match(feedEn, /id="2026-12-29-frost-advisory-33"/);
+  assert.match(feed, /Aviso de helada del NWS para el condado de Marion: mínima en Ocala alrededor de 33 °F/);
   assert.match(feed, /Aviso de helada del NWS para el condado de Marion/);
   assert.match(feedEn, /Frost advisory for Ocala and Marion County until 9 a\.m\. Thursday/);
   assert.match(feedEn, /id="2026-12-17-frost-advisory"/);
