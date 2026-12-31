@@ -167,6 +167,27 @@
           "url": "https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401"
         }
       }
+    },
+    {
+      "id": "2026-12-31-ocala-patchy-frost-35",
+      "date": "2026-12-31",
+      "category": "weather",
+      "title": "Patchy frost possible in Ocala early Saturday, low around 35°F",
+      "summary": "The National Weather Service forecast for Ocala calls for a low around 35°F Friday night, January 1, into Saturday morning, January 2, with clear skies then patchy frost after 5 a.m. No frost advisory, freeze watch, or freeze warning is active for Marion County.",
+      "body": "The National Weather Service point forecast for Ocala (29.1872, -82.1401, grid JAX 52,13), checked at 7 a.m. ET on Thursday, December 31, 2026, says for Friday Night: “Clear then Patchy Frost.” The detailed forecast is: “Patchy frost after 5am. Clear. Low around 35, with temperatures rising to around 36 overnight. North wind around 2 mph.” Friday night is New Year’s Day night, January 1, into Saturday morning, January 2. The hourly forecast puts the temperature at 36°F at 5 a.m., 35°F at 6 a.m., and 36°F at 7 a.m. ET on Saturday, January 2, with Patchy Frost.\n\nNo active alerts were listed for this Ocala point when checked Thursday morning. There is no NWS frost advisory for this night.\n\nA low around 35°F with patchy frost can still hurt tender plants. Cover tender plants, including tropicals, young citrus, and lettuce, before dark Friday with frost cloth or sheets that reach the ground. Do not let plastic touch the leaves. Bring tender potted plants inside or into a garage. Water dry beds during the day. Uncover mid-morning Saturday after the frost melts. Do not prune frost-nipped growth until spring. Longer steps are on the [freeze protection page](/freeze.html). This note was checked against the [National Weather Service Jacksonville forecast for Ocala](https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401).",
+      "source": {
+        "name": "National Weather Service Jacksonville forecast for Ocala",
+        "url": "https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401"
+      },
+      "es": {
+        "title": "Posible escarcha dispersa en Ocala el sábado temprano, mínima alrededor de 35 °F",
+        "summary": "El pronóstico del Servicio Meteorológico Nacional para Ocala indica una mínima de alrededor de 35 °F la noche del viernes 1 de enero, hacia la mañana del sábado 2, con cielo despejado y luego escarcha dispersa después de las 5 a.m. No hay aviso de helada, vigilancia de congelación ni advertencia de congelación activos para el condado de Marion.",
+        "body": "El pronóstico puntual del Servicio Meteorológico Nacional para Ocala (29.1872, -82.1401, cuadrícula JAX 52,13), revisado a las 7 a.m. ET del jueves 31 de diciembre de 2026, dice para el viernes por la noche: “Clear then Patchy Frost.” En español: despejado y luego escarcha dispersa. El pronóstico detallado es: “Patchy frost after 5am. Clear. Low around 35, with temperatures rising to around 36 overnight. North wind around 2 mph.” En español: escarcha dispersa después de las 5 a.m.; despejado, con una mínima alrededor de 35 y temperaturas que suben a alrededor de 36 durante la madrugada; viento del norte de alrededor de 2 mph. El viernes por la noche es la noche de Año Nuevo, 1 de enero, hacia la mañana del sábado 2. El pronóstico por horas pone la temperatura en 36 °F a las 5 a.m., 35 °F a las 6 a.m. y 36 °F a las 7 a.m. ET del sábado 2 de enero, con escarcha dispersa.\n\nNo había alertas activas para este punto de Ocala al revisarlas el jueves por la mañana. No hay aviso de helada del NWS para esta noche.\n\nUna mínima alrededor de 35 °F con escarcha dispersa todavía puede dañar las plantas tiernas. Cubra las plantas tiernas, entre ellas las tropicales, los cítricos jóvenes y la lechuga, antes del anochecer del viernes con tela antihelada o sábanas que lleguen hasta el suelo. No deje que el plástico toque las hojas. Meta las macetas tiernas en el interior o en un garaje. Riegue los canteros secos durante el día. Quite las cubiertas el sábado a media mañana, cuando se derrita la escarcha. No pode el crecimiento dañado por la helada hasta la primavera. Los pasos más largos están en la [guía de protección contra heladas](/es/freeze.html). Esta nota se contrastó con el [pronóstico del Servicio Meteorológico Nacional en Jacksonville para Ocala](https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401).",
+        "source": {
+          "name": "Pronóstico del Servicio Meteorológico Nacional en Jacksonville para Ocala",
+          "url": "https://forecast.weather.gov/MapClick.php?lat=29.1872&lon=-82.1401"
+        }
+      }
     }
   ]
 }
